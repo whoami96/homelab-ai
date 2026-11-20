@@ -1,0 +1,83 @@
+#compdef homelab-ai
+
+_homelab-ai() {
+  local -a subcmds
+  subcmds=(
+    'local:Chat (Open WebUI), opencode 64K, vision, voice, SearXNG'
+    'media:Image and video generation (ComfyUI ROCm)'
+    'switch:Interactive mode selector (fzf / menu)'
+    'off:Free GPU (--all also stops CPU containers)'
+    'status:Show active mode, loaded models, and VRAM usage'
+    'top:Live VRAM usage and loaded model monitor'
+    'open:Open active Web UI in browser (Open WebUI / ComfyUI)'
+    'key:Print API key (copies to Wayland clipboard)'
+    'secrets:Sync secrets with OpenBao (status / pull / push)'
+    'update:Update llama-swap, llamacpp-rocm, ComfyUI, and containers'
+    'models:List or download models'
+    'default:Set default mode started at login/boot'
+    'logs:Show logs of the active mode (-f to follow)'
+    'help:Show help'
+  )
+
+  if (( CURRENT == 2 )); then
+    _describe -t commands 'homelab-ai command' subcmds
+  elif (( CURRENT == 3 )); then
+    case "${words[2]}" in
+      default)
+        local -a modes=(
+          'local:Start local-ai at boot/login'
+          'media:Start media-ai at boot/login'
+          'off:Do not start any AI mode automatically'
+        )
+        _describe -t modes 'default mode' modes
+        ;;
+      secrets)
+        local -a scmds=(
+          'status:Check local secret files and OpenBao metadata'
+          'pull:Pull secrets from OpenBao and write locally (600)'
+          'push:Push local .env secrets to OpenBao'
+        )
+        _describe -t scmds 'secrets command' scmds
+        ;;
+      update)
+        local -a ucmds=(
+          'all:Update all components'
+          'llama-swap:Update llama-swap binary'
+          'llamacpp:Update llamacpp-rocm (gfx120X)'
+          'comfyui:Update ComfyUI git repo and Python deps'
+          'containers:Pull latest Open WebUI, SearXNG, and TTS images'
+        )
+        _describe -t ucmds 'component' ucmds
+        ;;
+      models)
+        local -a mcmds=(
+          'list:List all models on disk'
+          'get:Download a model for ComfyUI'
+        )
+        _describe -t mcmds 'models command' mcmds
+        ;;
+      off)
+        _arguments '--all[Also stop CPU containers (Open WebUI, SearXNG, TTS)]'
+        ;;
+      logs)
+        _arguments '-f[Follow logs live]'
+        ;;
+    esac
+  elif (( CURRENT == 4 )); then
+    case "${words[3]}" in
+      get)
+        local -a dl_models=(
+          'z-image-turbo:Z-Image-Turbo 6B BF16 (8 steps, photorealism, Apache 2.0)'
+          'flux2-klein:FLUX.2 [klein] 4B (4 steps, T2I & edit, shares Qwen3-4B)'
+          'qwen-image:Qwen-Image 2.1 Turbo INT8 (text rendering & image edit)'
+          'wan2.2-5b:Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM)'
+          'wan2.2-14b:Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs'
+          'ltx-2.3:LTX-2.3 22B FP8 (audio + video generation, public)'
+          'ltx-2.5:LTX-2.5 22B INT8 + Gemma 4 (audio + video, gated HF)'
+          'juggernaut-xl:Juggernaut-XL v9 (legacy SDXL checkpoint)'
+        )
+        _describe -t dl_models 'model' dl_models
+        ;;
+    esac
+  fi
+}

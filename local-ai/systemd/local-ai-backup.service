@@ -1,0 +1,6 @@
+[Unit]
+Description=local-ai: backup Open WebUI database and vectors to /mnt/Data
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projekty/ai/local-ai/scripts/backup-openwebui.sh

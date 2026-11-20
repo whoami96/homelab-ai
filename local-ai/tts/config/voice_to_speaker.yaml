@@ -1,0 +1,17 @@
+tts-1:
+  gosia:
+    model: voices/pl_PL-gosia-medium.onnx
+  darkman:
+    model: voices/pl_PL-darkman-medium.onnx
+  bass:
+    model: voices/pl_PL-bass-high.onnx
+  justyna:
+    model: voices/pl_PL-justyna_wg_glos-medium.onnx
+
+tts-1-hd:
+  moj_glos:
+    model: xtts_v2.0.2
+    speaker: voices/moj_glos
+    language: auto
+    temperature: 0.75
+    speed: 1.0

@@ -1,0 +1,121 @@
+listen: "0.0.0.0:8080"
+
+# Required API key - loaded from local-ai/open-webui/.env (ignored by git)
+apiKeys:
+  - "${env.LLAMA_SWAP_API_KEY}"
+
+# Optional: logging and monitoring
+# logs:
+#   level: "info"
+
+# RX 9070 XT 16 GB, llama.cpp ROCm gfx120X (lemonade-sdk b1381).
+# All models fit completely in VRAM (-ngl 99); q8_0 KV cache where context is tight.
+# -lm none: default mmap loading hangs on MoE models (Qwen3.6, Gemma 4) with ROCm builds.
+models:
+  # Primary coding & general model (OpenCode): Qwen3.6 35B MoE, 3B active - fast, long context
+  # Sampling per model card (thinking, general); presence-penalty 1.5 prevents thinking loops
+  qwen3.6-35b-a3b:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 65536
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300 # Free VRAM after 5 min of inactivity
+
+  # Same Qwen3.6 without thinking phase (enable_thinking=false): immediate answers for fast tasks
+  # Sampling per model card (non-thinking)
+  qwen3.6-35b-a3b-fast:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 65536
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+      --temp 0.7 --top-p 0.80 --top-k 20 --min-p 0.0 --presence-penalty 1.5
+    env:
+      - 'LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"enable_thinking":false}'
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300
+
+  # Heavyweight coding & agent model: Qwen3.8 27B dense (4-bit UD-IQ4_XS, hybrid DeltaNet attention)
+  # 24K + -ub 256 leaves safe VRAM headroom on 16 GB GPU (32K hits ~16.2 GB)
+  qwen3.8-27b:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/Qwen3.8-27B-UD-IQ4_XS.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 24576
+      -ub 256
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300
+
+  # General assistant + vision (image input in Open WebUI / OpenCode): Gemma 4 26B MoE, 4B active.
+  # Vision projector stays on GPU (~1.2 GB), so 16K context and -ub 256 avoid VRAM exhaustion (<150 MB free at 24K).
+  gemma-4-26b-a4b:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+      --mmproj /home/whoami/Projekty/ai/models/gemma-4-26B-A4B-it-mmproj-F16.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 16384
+      -ub 256
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+      --temp 1.0 --top-p 0.95 --top-k 64
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300
+
+  # Polish language specialist: Bielik 11B v3.1 Instruct (Q6_K, full native 32K context)
+  bielik-11b-v3.1:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/Bielik-11B-v3.1-Instruct.Q6_K.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 32768
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300
+
+  # Reasoning / tool-calling: GPT-OSS-20B (official native MXFP4 GGUF)
+  gpt-oss-20b:
+    cmd: >
+      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/ai/models/gpt-oss-20b-MXFP4.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 32768
+      -fa auto
+      --jinja
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300

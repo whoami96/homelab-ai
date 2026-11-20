@@ -1,0 +1,16 @@
+services:
+  tts:
+    image: ghcr.io/matatonic/openedai-speech
+    container_name: openedai-speech
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./voices:/app/voices:Z
+      - ./config:/app/config:Z
+    networks:
+      - local-ai
+
+networks:
+  local-ai:
+    external: true

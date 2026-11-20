@@ -1,0 +1,27 @@
+# SearXNG for Open WebUI web search (only reachable from the compose network and 127.0.0.1:8888)
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - brave
+      - startpage
+      - bing
+      - wikipedia
+      - github
+      - stackoverflow
+      - arch linux wiki
+
+general:
+  instance_name: "local-ai"
+
+server:
+  secret_key: "set-by-SEARXNG_SECRET-env"  # real value in ../.env
+  limiter: false          # private instance, Open WebUI sends bursts of queries
+  image_proxy: false
+
+search:
+  safe_search: 0
+  default_lang: "auto"
+  formats:
+    - html
+    - json                # Open WebUI reads the JSON API

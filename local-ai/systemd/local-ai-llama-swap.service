@@ -1,0 +1,12 @@
+[Unit]
+Description=local-ai: llama-swap (OpenAI/Anthropic API router, :8080)
+PartOf=local-ai.target
+Conflicts=media-ai-comfyui.service
+After=network-online.target media-ai-comfyui.service
+
+[Service]
+EnvironmentFile=%h/Projekty/ai/local-ai/open-webui/.env
+ExecStart=%h/Projekty/ai/bin/llama-swap -config %h/Projekty/ai/local-ai/config/llama-swap.yaml -watch-config
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5

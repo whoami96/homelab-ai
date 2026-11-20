@@ -1,0 +1,8 @@
+[Unit]
+Description=media-ai: image and video generation (ComfyUI ROCm :8188)
+# One AI mode at a time on the 16 GB GPU: starting this stops the others
+Conflicts=local-ai.target
+Wants=media-ai-comfyui.service
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,25 @@
+# Binaries & heavy runtimes
+bin/llama-swap
+bin/llama-swap-docs/
+bin/llamacpp-rocm/
+
+# Models & generated media
+models/
+media-ai/ComfyUI/
+media-ai/.venv/
+media-ai/input/
+media-ai/output/
+media-ai/user/
+
+# Secrets & local state
+local-ai/open-webui/.env
+local-ai/logs/
+local-ai/.opencode/
+local-ai/.idea/
+local-ai/tts/voices/
+
+# Backups & temp files
+*.bak*
+*.part
+*.log
+__pycache__/

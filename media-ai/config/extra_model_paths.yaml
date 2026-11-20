@@ -1,0 +1,18 @@
+# Shared model directory for ComfyUI in ~/Projekty/ai/models/comfyui (ignored by git)
+ultradev:
+  base_path: /home/whoami/Projekty/ai/models/comfyui
+  is_default: true
+  checkpoints: checkpoints
+  diffusion_models: |
+    diffusion_models
+    unet
+  text_encoders: |
+    text_encoders
+    clip
+  clip: clip
+  vae: vae
+  loras: loras
+  controlnet: controlnet
+  upscale_models: upscale_models
+  latent_upscale_models: latent_upscale_models
+  embeddings: embeddings
