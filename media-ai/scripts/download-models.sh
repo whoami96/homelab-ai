@@ -12,7 +12,8 @@
 #   ./download-models.sh juggernaut-xl  # Juggernaut-XL v9 (legacy SDXL checkpoint, ~6.6 GB)
 set -euo pipefail
 
-BASE=/home/whoami/Projekty/ai/models/comfyui
+ROOT=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+BASE="$ROOT/models/comfyui"
 mkdir -p "$BASE"/{checkpoints,diffusion_models,clip,text_encoders,vae,loras,upscale_models,latent_upscale_models}
 
 hf_token() {
@@ -106,7 +107,7 @@ case "${1:-help}" in
         if [[ -z "$(hf_token)" ]]; then
             echo "ERROR: Lightricks/LTX-2.5 is a gated repo on HuggingFace." >&2
             echo "1) Accept license at: https://huggingface.co/Lightricks/LTX-2.5" >&2
-            echo "2) Login with: ~/Projekty/ai/media-ai/.venv/bin/hf auth login  (or export HF_TOKEN=...)" >&2
+            echo "2) Login with: ~/Projekty/personal/homelab-ai/media-ai/.venv/bin/hf auth login  (or export HF_TOKEN=...)" >&2
             exit 1
         fi
         dl "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors" \

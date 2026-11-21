@@ -1,6 +1,6 @@
-# Shared model directory for ComfyUI in ~/Projekty/ai/models/comfyui (ignored by git)
+# Shared model directory for ComfyUI in ~/Projekty/personal/homelab-ai/models/comfyui (ignored by git)
 ultradev:
-  base_path: /home/whoami/Projekty/ai/models/comfyui
+  base_path: /home/whoami/Projekty/personal/homelab-ai/models/comfyui
   is_default: true
   checkpoints: checkpoints
   diffusion_models: |

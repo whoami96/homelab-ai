@@ -81,3 +81,5 @@ _homelab-ai() {
     esac
   fi
 }
+
+_homelab-ai "$@"

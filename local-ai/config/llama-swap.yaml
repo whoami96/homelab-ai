@@ -16,8 +16,8 @@ models:
   # Sampling per model card (thinking, general); presence-penalty 1.5 prevents thinking loops
   qwen3.6-35b-a3b:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
@@ -34,8 +34,8 @@ models:
   # Sampling per model card (non-thinking)
   qwen3.6-35b-a3b-fast:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/Qwen3.6-35B-A3B-UD-IQ3_S.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
@@ -54,8 +54,8 @@ models:
   # 24K + -ub 256 leaves safe VRAM headroom on 16 GB GPU (32K hits ~16.2 GB)
   qwen3.8-27b:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/Qwen3.8-27B-UD-IQ4_XS.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/Qwen3.8-27B-UD-IQ4_XS.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
@@ -73,9 +73,9 @@ models:
   # Vision projector stays on GPU (~1.2 GB), so 16K context and -ub 256 avoid VRAM exhaustion (<150 MB free at 24K).
   gemma-4-26b-a4b:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
-      --mmproj /home/whoami/Projekty/ai/models/gemma-4-26B-A4B-it-mmproj-F16.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+      --mmproj /home/whoami/Projekty/personal/homelab-ai/models/gemma-4-26B-A4B-it-mmproj-F16.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
@@ -92,8 +92,8 @@ models:
   # Polish language specialist: Bielik 11B v3.1 Instruct (Q6_K, full native 32K context)
   bielik-11b-v3.1:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/Bielik-11B-v3.1-Instruct.Q6_K.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/Bielik-11B-v3.1-Instruct.Q6_K.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
@@ -108,8 +108,8 @@ models:
   # Reasoning / tool-calling: GPT-OSS-20B (official native MXFP4 GGUF)
   gpt-oss-20b:
     cmd: >
-      /home/whoami/Projekty/ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/ai/models/gpt-oss-20b-MXFP4.gguf
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/gpt-oss-20b-MXFP4.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99

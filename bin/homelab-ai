@@ -14,13 +14,14 @@
 #   homelab-ai logs [-f]                  logs of the active mode
 set -euo pipefail
 
+ROOT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 MODES=(local media)
 KEYFILE=~/.config/opencode/llama-swap.key
-ENVFILE=/home/whoami/Projekty/ai/local-ai/open-webui/.env
+ENVFILE="$ROOT/local-ai/open-webui/.env"
 BAO_ADDR="${BAO_ADDR:-https://bao.homelab.whoaminet.it}"
 BAO_SECRET_PATH="${BAO_SECRET_PATH:-secret/personal/homelab-ai/ultradev}"
 API=http://127.0.0.1:8080
-MODELS_DIR=/home/whoami/Projekty/ai/models
+MODELS_DIR="$ROOT/models"
 
 target() { echo "$1-ai.target"; }
 exists() { systemctl --user cat "$(target "$1")" >/dev/null 2>&1; }
@@ -246,7 +247,7 @@ manage_models() {
             find "$MODELS_DIR/comfyui" -type f -exec ls -lh {} + 2>/dev/null || echo "No ComfyUI models found"
             ;;
         get|download)
-            exec /home/whoami/Projekty/ai/media-ai/scripts/download-models.sh "$@"
+            exec $ROOT/media-ai/scripts/download-models.sh "$@"
             ;;
         *)
             echo "Usage: homelab-ai models [list | get <z-image-turbo|flux2-klein|qwen-image|wan2.2-5b|wan2.2-14b|ltx-2.3|ltx-2.5|juggernaut-xl>]"
@@ -256,7 +257,7 @@ manage_models() {
 
 update_llama_swap() {
     local cur latest url tmpdir was_active=false
-    cur=$(/home/whoami/Projekty/ai/bin/llama-swap --version 2>/dev/null | awk '{print $2}' || echo "none")
+    cur=$($ROOT/bin/llama-swap --version 2>/dev/null | awk '{print $2}' || echo "none")
     read -r latest url < <(
         curl -fsSL https://api.github.com/repos/mostlygeek/llama-swap/releases/latest |
             jq -r '[.tag_name, (.assets[] | select(.name | test("linux.*amd64\\.tar\\.gz$"; "i")) | .browser_download_url)] | @tsv'
@@ -273,18 +274,18 @@ update_llama_swap() {
         was_active=true
         systemctl --user stop local-ai-llama-swap.service
     fi
-    install -m 755 "$tmpdir/llama-swap" /home/whoami/Projekty/ai/bin/llama-swap
-    mkdir -p /home/whoami/Projekty/ai/bin/llama-swap-docs
+    install -m 755 "$tmpdir/llama-swap" $ROOT/bin/llama-swap
+    mkdir -p $ROOT/bin/llama-swap-docs
     for f in CHANGELOG.md LICENSE.md README.md; do
-        [[ -f "$tmpdir/$f" ]] && install -m 644 "$tmpdir/$f" "/home/whoami/Projekty/ai/bin/llama-swap-docs/$f"
+        [[ -f "$tmpdir/$f" ]] && install -m 644 "$tmpdir/$f" "$ROOT/bin/llama-swap-docs/$f"
     done
     rm -rf "$tmpdir"
     [[ $was_active == true ]] && systemctl --user start local-ai-llama-swap.service
-    echo "✓ llama-swap updated: $(/home/whoami/Projekty/ai/bin/llama-swap --version)"
+    echo "✓ llama-swap updated: $($ROOT/bin/llama-swap --version)"
 }
 
 update_llamacpp() {
-    local dir=/home/whoami/Projekty/ai/bin/llamacpp-rocm
+    local dir=$ROOT/bin/llamacpp-rocm
     local cur latest url tmpzip was_active=false
     cur=$(cat "$dir/.version" 2>/dev/null || echo "unknown")
     read -r latest url < <(
@@ -314,8 +315,8 @@ update_llamacpp() {
 }
 
 update_comfyui() {
-    local repo=/home/whoami/Projekty/ai/media-ai/ComfyUI
-    local py=/home/whoami/Projekty/ai/media-ai/.venv/bin/python
+    local repo=$ROOT/media-ai/ComfyUI
+    local py=$ROOT/media-ai/.venv/bin/python
     local req_tmp before after
     before=$(git -C "$repo" rev-parse --short HEAD)
     echo "→ Updating ComfyUI (current: $before)..."
@@ -338,12 +339,12 @@ update_comfyui() {
 
 update_containers() {
     echo "→ Pulling container images (TTS, Open WebUI, SearXNG)..."
-    (cd /home/whoami/Projekty/ai/local-ai/tts && podman-compose pull)
-    (cd /home/whoami/Projekty/ai/local-ai/open-webui && podman-compose pull)
+    (cd $ROOT/local-ai/tts && podman-compose pull)
+    (cd $ROOT/local-ai/open-webui && podman-compose pull)
     if systemctl --user is-active -q local-ai-containers.service; then
         echo "→ Recreating running containers..."
-        (cd /home/whoami/Projekty/ai/local-ai/tts && podman-compose up -d)
-        (cd /home/whoami/Projekty/ai/local-ai/open-webui && podman-compose up -d)
+        (cd $ROOT/local-ai/tts && podman-compose up -d)
+        (cd $ROOT/local-ai/open-webui && podman-compose up -d)
     fi
     echo "✓ Container images updated"
 }

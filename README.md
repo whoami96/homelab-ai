@@ -28,7 +28,7 @@ homelab-ai logs [-f]                # logs of the active mode
 ## 📂 Layout
 
 ```bash
-ai
+homelab-ai
 ├── bin/
 │   ├── homelab-ai          # mode switcher (-> ~/.local/bin/homelab-ai)
 │   ├── _homelab-ai         # zsh tab-completion (-> ~/.oh-my-zsh/completions/_homelab-ai)
@@ -43,7 +43,7 @@ ai
 │   ├── scripts/                    # start.sh, stop.sh, sync-obsidian.sh, backup-openwebui.sh, clean-tts-cache.sh
 │   └── systemd/                    # local-ai.target, services, daily backup timer
 └── media-ai/
-    ├── config/extra_model_paths.yaml   # points ComfyUI to ~/Projekty/ai/models/comfyui
+    ├── config/extra_model_paths.yaml   # points ComfyUI to ~/Projekty/personal/homelab-ai/models/comfyui
     ├── scripts/download-models.sh      # downloads Z-Image-Turbo / FLUX.2-klein / Qwen-Image / Wan 2.2 / LTX-2.3
     ├── systemd/                        # media-ai.target + media-ai-comfyui.service (:8188)
     ├── ComfyUI/                        # not in git: github.com/comfyanonymous/ComfyUI
@@ -84,7 +84,7 @@ Helper scripts (`local-ai/scripts/`):
 Runs **ComfyUI** (`0.0.0.0:8188`) on PyTorch `2.14.1+rocm7.2` with full 16 GB VRAM access:
 
 - Switch to media mode: `homelab-ai media` → open `http://127.0.0.1:8188`.
-- Models live in `~/Projekty/ai/models/comfyui/` (`checkpoints/`, `diffusion_models/`, `text_encoders/`, `vae/`, `loras/`, `latent_upscale_models/`).
+- Models live in `~/Projekty/personal/homelab-ai/models/comfyui/` (`checkpoints/`, `diffusion_models/`, `text_encoders/`, `vae/`, `loras/`, `latent_upscale_models/`).
 - Installed models (matched 1:1 to ComfyUI 0.46+ built-in templates):
   - **Z-Image-Turbo** (`z_image_turbo_bf16.safetensors` + `qwen_3_4b.safetensors` + `ae.safetensors`) — template `image_z_image_turbo`
   - **FLUX.2 [klein] 4B** (`flux-2-klein-4b.safetensors` + `flux2-vae.safetensors`, shares `qwen_3_4b.safetensors`) — template `image_flux2_klein_text_to_image`
@@ -95,7 +95,7 @@ Runs **ComfyUI** (`0.0.0.0:8188`) on PyTorch `2.14.1+rocm7.2` with full 16 GB VR
   ```bash
   homelab-ai models get <z-image-turbo|flux2-klein|qwen-image|wan2.2-5b|wan2.2-14b|ltx-2.3|ltx-2.5|juggernaut-xl>
   ```
-- Generated images/videos are saved to `~/Projekty/ai/media-ai/output/`.
+- Generated images/videos are saved to `~/Projekty/personal/homelab-ai/media-ai/output/`.
 
 ---
 
