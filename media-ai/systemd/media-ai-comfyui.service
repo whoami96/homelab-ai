@@ -19,7 +19,6 @@ ExecStart=%h/Projekty/personal/homelab-ai/media-ai/.venv/bin/python main.py \
     --reserve-vram 0.8 \
     --disable-smart-memory \
     --disable-pinned-memory \
-    --cache-none \
-    --fast-disk
+    --cache-none
 Restart=on-failure
 RestartSec=5
