@@ -84,16 +84,18 @@ Helper scripts (`local-ai/scripts/`):
 Runs **ComfyUI** (`0.0.0.0:8188`) on PyTorch `2.14.1+rocm7.2` with full 16 GB VRAM access:
 
 - Switch to media mode: `homelab-ai media` → open `http://127.0.0.1:8188`.
-- Models live in `~/Projekty/personal/homelab-ai/models/comfyui/` (`checkpoints/`, `diffusion_models/`, `text_encoders/`, `vae/`, `loras/`, `latent_upscale_models/`).
-- Installed models (matched 1:1 to ComfyUI 0.46+ built-in templates):
-  - **Z-Image-Turbo** (`z_image_turbo_bf16.safetensors` + `qwen_3_4b.safetensors` + `ae.safetensors`) — template `image_z_image_turbo`
-  - **FLUX.2 [klein] 4B** (`flux-2-klein-4b.safetensors` + `flux2-vae.safetensors`, shares `qwen_3_4b.safetensors`) — template `image_flux2_klein_text_to_image`
-  - **Qwen-Image 2.1 Turbo INT8** (`qwen_image_2.1_turbo_int8_convrot.safetensors` + `qwen3vl_8b_int8_convrot.safetensors` + `qwen_image_2.1_vae_bf16.safetensors`) — template `image_qwen_image_2_1_turbo_t2i`
-  - **Wan 2.2 5B TI2V** (`wan2.2_ti2v_5B_fp16.safetensors` + `umt5_xxl_fp8_e4m3fn_scaled.safetensors` + `wan2.2_vae.safetensors`) — template `video_wan2_2_5B_ti2v`
-  - **LTX-2.5 22B INT8** (`ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors` + video/audio VAE + spatial upscaler x2 + Gemma 4 text encoders) — templates `video_ltx2_5_t2v` / `video_ltx2_5_i2v` / `video_ltx2_5_flf2v`
+- Models live in `~/Projekty/personal/homelab-ai/models/comfyui/` (`checkpoints/`, `diffusion_models/`, `text_encoders/`, `clip_vision/`, `vae/`, `loras/`, `upscale_models/`, `latent_upscale_models/`).
+- Supported model profiles (matched 1:1 to ComfyUI 0.46+ built-in templates):
+  - **Z-Image-Turbo** (`z_image_turbo_bf16` + `qwen_3_4b` + `ae`) — template `image_z_image_turbo` (+ `upscaler` for `utility_z_image_turbo_2k_upscaler.app`)
+  - **FLUX.2 [klein] 4B / 9B FP8** (`flux-2-klein-4b` or `flux-2-klein-9b-fp8`) — templates `image_flux2_klein_text_to_image` / `image_flux2_klein_image_edit_9b_distilled`
+  - **Qwen-Image 2.1 Turbo INT8** (`qwen_image_2.1_turbo_int8_convrot` + `qwen3vl_8b_int8_convrot` + `qwen_image_2.1_vae_bf16`) — template `image_qwen_image_2_1_turbo_t2i`
+  - **ACE-Step 1.5 Turbo AIO** (`ace_step_1.5_turbo_aio.safetensors`) — template `audio_ace_step_1_5_checkpoint` (music + vocals)
+  - **Wan 2.2 14B T2V / I2V** (FP8 high/low noise + 4-step LightX2V LoRAs + `wan_2.1_vae` + `umt5_xxl_fp8`) — templates `video_wan2_2_14B_t2v` / `video_wan2_2_14B_i2v` (set `enable_turbo_mode = true`)
+  - **Wan 2.2 5B TI2V** (`wan2.2_ti2v_5B_fp16` + `wan2.2_vae`) — template `video_wan2_2_5B_ti2v`
+  - **HunyuanVideo 1.5 I2V (720p) / T2V (480p) FP8** (`hunyuanvideo1.5_*_cfg_distilled_fp8_scaled` + `qwen_2.5_vl_7b_fp8_scaled` + `byt5` + `sigclip_vision` + `hunyuanvideo15_vae_fp16`) — templates `video_hunyuan_video_1.5_720p_i2v` / `video_hunyuan_video_1.5_720p_t2v`
 - Download / re-verify models anytime with:
   ```bash
-  homelab-ai models get <z-image-turbo|flux2-klein|qwen-image|wan2.2-5b|wan2.2-14b|ltx-2.3|ltx-2.5|juggernaut-xl>
+  homelab-ai models get <z-image-turbo|upscaler|flux2-klein|flux2-klein-9b|qwen-image|ace-step-1.5|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v|juggernaut-xl>
   ```
 - Generated images/videos are saved to `~/Projekty/personal/homelab-ai/media-ai/output/`.
 

@@ -3,18 +3,24 @@
 # All filenames and folders match ComfyUI 0.46+ built-in workflow templates 1:1.
 # Usage:
 #   ./download-models.sh z-image-turbo  # Z-Image-Turbo 6B BF16 (8 steps, photorealism, Apache 2.0, ~19.3 GB)
+#   ./download-models.sh upscaler       # RealESRGAN_x4plus for Z-Image-Turbo 2K Upscaler (~64 MB)
 #   ./download-models.sh flux2-klein    # FLUX.2 [klein] 4B (4 steps, T2I & edit, shares Qwen3-4B, +7.5 GB)
+#   ./download-models.sh flux2-klein-9b # FLUX.2 [klein] 9B FP8 (4 steps, T2I & edit, requires HF_TOKEN, ~17.5 GB)
 #   ./download-models.sh qwen-image     # Qwen-Image 2.1 Turbo INT8 (text rendering & image edit, ~16 GB)
+#   ./download-models.sh ace-step-1.5   # ACE-Step 1.5 Turbo AIO (music + vocals generation, ~10 GB)
 #   ./download-models.sh wan2.2-5b      # Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM, ~16.9 GB)
-#   ./download-models.sh wan2.2-14b     # Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs (~36 GB)
-#   ./download-models.sh ltx-2.3        # LTX-2.3 22B FP8 (audio + video generation, public, ~39.4 GB)
-#   ./download-models.sh ltx-2.5        # LTX-2.5 22B INT8 + Gemma 4 (audio + video, requires HF_TOKEN)
+#   ./download-models.sh wan2.2-14b     # Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs (~29 GB + UMT5)
+#   ./download-models.sh wan2.2-14b-i2v # Wan 2.2 14B I2V FP8 + 4-step LightX2V LoRAs (~29 GB + UMT5)
+#   ./download-models.sh hunyuan1.5-i2v # HunyuanVideo 1.5 720p I2V CFG-distilled FP8 (~20 GB)
+#   ./download-models.sh hunyuan1.5-t2v # HunyuanVideo 1.5 480p T2V CFG-distilled FP8 (~19.5 GB; +8.3 GB with i2v)
+#   ./download-models.sh ltx-2.3        # LTX-2.3 22B FP8 (audio + video generation, needs >32 GB RAM)
+#   ./download-models.sh ltx-2.5        # LTX-2.5 22B INT8 + Gemma 4 (needs >32 GB RAM, requires HF_TOKEN)
 #   ./download-models.sh juggernaut-xl  # Juggernaut-XL v9 (legacy SDXL checkpoint, ~6.6 GB)
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 BASE="$ROOT/models/comfyui"
-mkdir -p "$BASE"/{checkpoints,diffusion_models,clip,text_encoders,vae,loras,upscale_models,latent_upscale_models}
+mkdir -p "$BASE"/{checkpoints,diffusion_models,clip,clip_vision,text_encoders,vae,loras,upscale_models,latent_upscale_models}
 
 hf_token() {
     if [[ -n "${HF_TOKEN:-}" ]]; then
@@ -48,6 +54,16 @@ dl_qwen3_4b() {
        "$BASE/text_encoders/qwen_3_4b.safetensors"
 }
 
+dl_hunyuan15_common() {
+    # Shared by HunyuanVideo 1.5 T2V and I2V (~11.5 GB)
+    dl "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors" \
+       "$BASE/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    dl "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors" \
+       "$BASE/text_encoders/byt5_small_glyphxl_fp16.safetensors"
+    dl "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/vae/hunyuanvideo15_vae_fp16.safetensors" \
+       "$BASE/vae/hunyuanvideo15_vae_fp16.safetensors"
+}
+
 case "${1:-help}" in
     z-image-turbo)
         dl_qwen3_4b
@@ -56,12 +72,32 @@ case "${1:-help}" in
         dl "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors" \
            "$BASE/diffusion_models/z_image_turbo_bf16.safetensors"
         ;;
+    upscaler)
+        dl "https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors" \
+           "$BASE/upscale_models/RealESRGAN_x4plus.safetensors"
+        ;;
     flux2-klein)
         dl_qwen3_4b
         dl "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" \
            "$BASE/vae/flux2-vae.safetensors"
         dl "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors" \
            "$BASE/diffusion_models/flux-2-klein-4b.safetensors"
+        ;;
+    flux2-klein-9b)
+        if [[ -z "$(hf_token)" ]]; then
+            echo "ERROR: black-forest-labs/FLUX.2-klein-9b-fp8 is a gated repo on HuggingFace." >&2
+            echo "1) Accept license at: https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8" >&2
+            echo "2) Login with: ~/Projekty/personal/homelab-ai/media-ai/.venv/bin/hf auth login  (or export HF_TOKEN=...)" >&2
+            exit 1
+        fi
+        dl "https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors" \
+           "$BASE/text_encoders/qwen_3_8b_fp8mixed.safetensors"
+        dl "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors" \
+           "$BASE/vae/flux2-vae.safetensors"
+        dl "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder/resolve/main/full_encoder_small_decoder.safetensors" \
+           "$BASE/vae/full_encoder_small_decoder.safetensors"
+        dl "https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors" \
+           "$BASE/diffusion_models/flux-2-klein-9b-fp8.safetensors"
         ;;
     qwen-image)
         dl "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors" \
@@ -70,6 +106,10 @@ case "${1:-help}" in
            "$BASE/text_encoders/qwen3vl_8b_int8_convrot.safetensors"
         dl "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors" \
            "$BASE/vae/qwen_image_2.1_vae_bf16.safetensors"
+        ;;
+    ace-step-1.5)
+        dl "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/ace_step_1.5_turbo_aio.safetensors" \
+           "$BASE/checkpoints/ace_step_1.5_turbo_aio.safetensors"
         ;;
     wan2.2-5b)
         dl "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" \
@@ -92,6 +132,32 @@ case "${1:-help}" in
            "$BASE/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors"
         dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors" \
            "$BASE/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors"
+        ;;
+    wan2.2-14b-i2v)
+        dl "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" \
+           "$BASE/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors" \
+           "$BASE/vae/wan_2.1_vae.safetensors"
+        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors" \
+           "$BASE/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors"
+        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors" \
+           "$BASE/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors"
+        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors" \
+           "$BASE/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors"
+        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" \
+           "$BASE/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors"
+        ;;
+    hunyuan1.5-i2v)
+        dl_hunyuan15_common
+        dl "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors" \
+           "$BASE/clip_vision/sigclip_vision_patch14_384.safetensors"
+        dl "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_720p_i2v_cfg_distilled_fp8_scaled.safetensors" \
+           "$BASE/diffusion_models/hunyuanvideo1.5_720p_i2v_cfg_distilled_fp8_scaled.safetensors"
+        ;;
+    hunyuan1.5-t2v)
+        dl_hunyuan15_common
+        dl "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_480p_t2v_cfg_distilled_fp8_scaled.safetensors" \
+           "$BASE/diffusion_models/hunyuanvideo1.5_480p_t2v_cfg_distilled_fp8_scaled.safetensors"
         ;;
     ltx-2.3)
         dl "https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors" \
@@ -128,6 +194,6 @@ case "${1:-help}" in
            "$BASE/checkpoints/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
         ;;
     *)
-        sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
         ;;
 esac

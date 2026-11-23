@@ -68,12 +68,18 @@ _homelab-ai() {
       get)
         local -a dl_models=(
           'z-image-turbo:Z-Image-Turbo 6B BF16 (8 steps, photorealism, Apache 2.0)'
+          'upscaler:RealESRGAN_x4plus for Z-Image-Turbo 2K Upscaler (64 MB)'
           'flux2-klein:FLUX.2 [klein] 4B (4 steps, T2I & edit, shares Qwen3-4B)'
+          'flux2-klein-9b:FLUX.2 [klein] 9B FP8 (4 steps, T2I & edit, gated HF)'
           'qwen-image:Qwen-Image 2.1 Turbo INT8 (text rendering & image edit)'
+          'ace-step-1.5:ACE-Step 1.5 Turbo AIO (music + vocals generation, 10 GB)'
           'wan2.2-5b:Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM)'
           'wan2.2-14b:Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs'
-          'ltx-2.3:LTX-2.3 22B FP8 (audio + video generation, public)'
-          'ltx-2.5:LTX-2.5 22B INT8 + Gemma 4 (audio + video, gated HF)'
+          'wan2.2-14b-i2v:Wan 2.2 14B I2V FP8 + 4-step LightX2V LoRAs (image-to-video)'
+          'hunyuan1.5-i2v:HunyuanVideo 1.5 720p I2V CFG-distilled FP8 (20 GB)'
+          'hunyuan1.5-t2v:HunyuanVideo 1.5 480p T2V CFG-distilled FP8 (19.5 GB)'
+          'ltx-2.3:LTX-2.3 22B FP8 (audio + video generation, needs >32 GB RAM)'
+          'ltx-2.5:LTX-2.5 22B INT8 + Gemma 4 (needs >32 GB RAM, gated HF)'
           'juggernaut-xl:Juggernaut-XL v9 (legacy SDXL checkpoint)'
         )
         _describe -t dl_models 'model' dl_models

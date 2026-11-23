@@ -6,9 +6,8 @@ After=network-online.target local-ai-llama-swap.service
 
 [Service]
 WorkingDirectory=%h/Projekty/personal/homelab-ai/media-ai/ComfyUI
-# Optimized for Radeon RX 9070 XT (RDNA 4, gfx1201, 16 GB VRAM shared with desktop)
+# Optimized for Radeon RX 9070 XT (RDNA 4, gfx1201, 16 GB VRAM)
 Environment=TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1
-Environment=PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
 ExecStart=%h/Projekty/personal/homelab-ai/media-ai/.venv/bin/python main.py \
     --listen 0.0.0.0 \
     --port 8188 \
@@ -17,9 +16,10 @@ ExecStart=%h/Projekty/personal/homelab-ai/media-ai/.venv/bin/python main.py \
     --input-directory %h/Projekty/personal/homelab-ai/media-ai/input \
     --user-directory %h/Projekty/personal/homelab-ai/media-ai/user \
     --use-pytorch-cross-attention \
-    --reserve-vram 2.0 \
-    --lowvram \
+    --reserve-vram 0.8 \
     --disable-smart-memory \
-    --cpu-vae
+    --disable-pinned-memory \
+    --cache-none \
+    --fast-disk
 Restart=on-failure
 RestartSec=5
