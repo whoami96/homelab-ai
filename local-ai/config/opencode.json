@@ -6,7 +6,7 @@
       "name": "local",
       "package": "@ai-sdk/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1",
+        "baseURL": "http://10.0.0.160:8080/v1",
         "apiKey": "{file:/home/whoami/.config/opencode/llama-swap.key}",
         "timeout": false,
         "headerTimeout": 300000,
