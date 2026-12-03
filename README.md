@@ -94,12 +94,11 @@ Runs **ComfyUI** (`0.0.0.0:8188`) on PyTorch `2.14.1+rocm7.2` with full 16 GB VR
   - **Krea 2 Turbo INT8** (`krea2_turbo_int8_convrot` + `qwen3vl_4b_fp8_scaled` + `qwen_image_vae` + `krea2_darkbrush`) — template `image_krea2_turbo_t2i_int8`
   - **ACE-Step 1.5 Turbo AIO** (`ace_step_1.5_turbo_aio.safetensors`) — template `audio_ace_step_1_5_checkpoint` (music + vocals)
   - **MiniMax Music 3** (`minimax_music3_dit_fp16` + `minimax_music3_text_encoder_pruned_int8_convrot` + `minimax_music3_dav`) — template `audio_minimax_music_3`
-  - **Wan 2.2 14B T2V / I2V** (FP8 high/low noise + 4-step LightX2V LoRAs + `wan_2.1_vae` + `umt5_xxl_fp8`) — templates `video_wan2_2_14B_t2v` / `video_wan2_2_14B_i2v` (set `enable_turbo_mode = true`)
   - **Wan 2.2 5B TI2V** (`wan2.2_ti2v_5B_fp16` + `wan2.2_vae`) — template `video_wan2_2_5B_ti2v`
   - **HunyuanVideo 1.5 I2V (720p) / T2V (480p) FP8** (`hunyuanvideo1.5_*_cfg_distilled_fp8_scaled` + `qwen_2.5_vl_7b_fp8_scaled` + `byt5` + `sigclip_vision` + `hunyuanvideo15_vae_fp16`) — templates `video_hunyuan_video_1.5_720p_i2v` / `video_hunyuan_video_1.5_720p_t2v`
 - Download / re-verify models anytime with:
   ```bash
-  homelab-ai models get <z-image-turbo|upscaler|seedvr2|flux3-klein|flux2-klein-9b|qwen-image|krea2|ace-step-1.5|minimax-music-3|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v>
+  homelab-ai models get <z-image-turbo|upscaler|seedvr2|flux3-klein|flux2-klein-9b|qwen-image|krea2|ace-step-1.5|minimax-music-3|wan2.2-5b|hunyuan1.5-i2v|hunyuan1.5-t2v>
   ```
 - Generated images/videos are saved to `~/Projekty/personal/homelab-ai/media-ai/output/`.
 

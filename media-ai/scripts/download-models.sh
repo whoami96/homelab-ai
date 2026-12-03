@@ -12,8 +12,6 @@
 #   ./download-models.sh ace-step-1.5    # ACE-Step 1.5 Turbo AIO (music + vocals generation, ~10 GB)
 #   ./download-models.sh minimax-music-3 # MiniMax Music 3 (music + vocals generation, ~14.3 GB)
 #   ./download-models.sh wan2.2-5b       # Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM, ~16.9 GB)
-#   ./download-models.sh wan2.2-14b      # Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs (~29 GB + UMT5)
-#   ./download-models.sh wan2.2-14b-i2v  # Wan 2.2 14B I2V FP8 + 4-step LightX2V LoRAs (~29 GB + UMT5)
 #   ./download-models.sh hunyuan1.5-i2v  # HunyuanVideo 1.5 720p I2V CFG-distilled FP8 (~20 GB)
 #   ./download-models.sh hunyuan1.5-t2v  # HunyuanVideo 1.5 480p T2V CFG-distilled FP8 (~19.5 GB; +8.3 GB with i2v)
 #   ./download-models.sh ltx-2.3         # LTX-2.3 22B FP8 (audio + video generation, needs >32 GB RAM)
@@ -163,34 +161,6 @@ case "${1:-help}" in
         dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors" \
            "$BASE/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
         ;;
-    wan2.2-14b)
-        dl "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" \
-           "$BASE/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors" \
-           "$BASE/vae/wan_2.1_vae.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors" \
-           "$BASE/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors" \
-           "$BASE/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors" \
-           "$BASE/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors" \
-           "$BASE/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors"
-        ;;
-    wan2.2-14b-i2v)
-        dl "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" \
-           "$BASE/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors" \
-           "$BASE/vae/wan_2.1_vae.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors" \
-           "$BASE/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors" \
-           "$BASE/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors" \
-           "$BASE/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors"
-        dl "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" \
-           "$BASE/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors"
-        ;;
     hunyuan1.5-i2v)
         dl_hunyuan15_common
         dl "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors" \
@@ -238,6 +208,6 @@ case "${1:-help}" in
            "$BASE/checkpoints/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
         ;;
     *)
-        sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
         ;;
 esac

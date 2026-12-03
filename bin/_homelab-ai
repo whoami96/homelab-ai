@@ -77,8 +77,6 @@ _homelab-ai() {
           'ace-step-1.5:ACE-Step 1.5 Turbo AIO (music + vocals generation, 10 GB)'
           'minimax-music-3:MiniMax Music 3 (music + vocals generation, 14.3 GB)'
           'wan2.2-5b:Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM)'
-          'wan2.2-14b:Wan 2.2 14B T2V FP8 + 4-step LightX2V LoRAs'
-          'wan2.2-14b-i2v:Wan 2.2 14B I2V FP8 + 4-step LightX2V LoRAs (image-to-video)'
           'hunyuan1.5-i2v:HunyuanVideo 1.5 720p I2V CFG-distilled FP8 (20 GB)'
           'hunyuan1.5-t2v:HunyuanVideo 1.5 480p T2V CFG-distilled FP8 (19.5 GB)'
         )
