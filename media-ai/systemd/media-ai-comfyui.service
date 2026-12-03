@@ -20,5 +20,14 @@ ExecStart=%h/Projekty/personal/homelab-ai/media-ai/.venv/bin/python main.py \
     --disable-smart-memory \
     --disable-pinned-memory \
     --cache-none
+# Keep ~6 GiB RAM reserved for the OS, GNOME, and SSH on this 32 GiB host.
+# Disable swap for model weights so uncompressible tensors never thrash zram0.
+MemoryAccounting=yes
+MemoryHigh=22G
+MemoryMax=25G
+MemorySwapMax=0
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=50%
+OOMScoreAdjust=500
 Restart=on-failure
 RestartSec=5
