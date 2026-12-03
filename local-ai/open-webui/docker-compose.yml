@@ -19,6 +19,9 @@ services:
       - AUDIO_TTS_VOICE=gosia
       - WHISPER_LANGUAGE=pl # forces Polish so Whisper does not confuse Polish with Russian
       - WHISPER_MODEL=large-v3-turbo # base handles Polish poorly; turbo runs well on CPU
+      - ENABLE_WEB_SEARCH=true
+      - WEB_SEARCH_ENGINE=searxng
+      - SEARXNG_QUERY_URL=http://searxng:8080/search
     volumes:
       - open-webui-data:/app/backend/data:Z
     networks:
