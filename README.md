@@ -74,7 +74,7 @@ Models in `local` mode (RX 9070 XT, `llama.cpp` ROCm `b1395`):
 | `gpt-oss-20b` | `gpt-oss-20b-MXFP4.gguf` | 32K | ~132 tok/s, native MXFP4 |
 
 Helper scripts (`local-ai/scripts/`):
-- `sync-obsidian.sh`: syncs `/home/whoami/Workdir/obsidian/wiki` into the `Obsidian wiki` knowledge base in Open WebUI (reference in chat via `#Obsidian wiki`).
+- `sync-obsidian.sh`: syncs `/home/whoami/Data/obsidian/wiki` into the `Obsidian wiki` knowledge base in Open WebUI (reference in chat via `#Obsidian wiki`).
 - `backup-openwebui.sh`: backs up `webui.db` + `vector_db` to `/mnt/Data/backups/open-webui/open-webui-*.tar.zst` (keeps last 14; runs daily via `local-ai-backup.timer`).
 - `clean-tts-cache.sh`: clears cached TTS audio files from the Open WebUI data volume.
 

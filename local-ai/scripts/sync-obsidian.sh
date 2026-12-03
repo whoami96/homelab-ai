@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# sync-obsidian.sh — syncs Markdown notes from /home/whoami/Workdir/obsidian/wiki:
+# sync-obsidian.sh — syncs Markdown notes from /home/whoami/Data/obsidian/wiki:
 #   1) into the RAG knowledge base "Obsidian wiki" (Workspace -> Knowledge, referenced via #Obsidian wiki in chat)
 #   2) into the "Notes" tab (/notes in the Open WebUI sidebar)
 set -euo pipefail
 
-WIKI_DIR="${1:-/home/whoami/Workdir/obsidian/wiki}"
+WIKI_DIR="${1:-/home/whoami/Data/obsidian/wiki}"
 KB_NAME="Obsidian wiki"
 
 if [[ ! -d "$WIKI_DIR" ]]; then
