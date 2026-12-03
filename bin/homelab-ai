@@ -250,7 +250,7 @@ manage_models() {
             exec $ROOT/media-ai/scripts/download-models.sh "$@"
             ;;
         *)
-            echo "Usage: homelab-ai models [list | get <z-image-turbo|upscaler|flux2-klein|flux2-klein-9b|qwen-image|ace-step-1.5|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v|ltx-2.3|ltx-2.5|juggernaut-xl>]"
+            echo "Usage: homelab-ai models [list | get <z-image-turbo|upscaler|seedvr2|flux3-klein|flux2-klein-9b|qwen-image|krea2|ace-step-1.5|minimax-music-3|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v>]"
             ;;
     esac
 }

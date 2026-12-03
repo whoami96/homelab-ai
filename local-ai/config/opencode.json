@@ -52,6 +52,24 @@
             "output": 0
           }
         },
+        "flint-v1.1": {
+          "name": "[homelab] Flint v1.1 40B MoE",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": { "supported": true },
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        },
         "qwen3.8-27b": {
           "name": "[homelab] Qwen 3.8 27B",
           "capabilities": {
@@ -88,12 +106,12 @@
             "output": 0
           }
         },
-        "bielik-11b-v3.1": {
-          "name": "[homelab] Bielik 11B PL",
+        "bielik-11b-v3.2": {
+          "name": "[homelab] Bielik 11B v3.2 PL",
           "capabilities": {
             "tools": true,
             "temperature": true,
-            "reasoning": { "supported": false },
+            "reasoning": { "supported": true },
             "input": ["text"],
             "output": ["text"]
           },

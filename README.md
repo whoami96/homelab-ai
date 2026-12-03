@@ -32,8 +32,8 @@ homelab-ai
 ├── bin/
 │   ├── homelab-ai          # mode switcher (-> ~/.local/bin/homelab-ai)
 │   ├── _homelab-ai         # zsh tab-completion (-> ~/.oh-my-zsh/completions/_homelab-ai)
-│   ├── llama-swap          # not in git: github.com/mostlygeek/llama-swap releases (v275)
-│   └── llamacpp-rocm/      # not in git: github.com/lemonade-sdk/llamacpp-rocm (b1381, ubuntu-rocm-gfx120X)
+│   ├── llama-swap          # not in git: github.com/mostlygeek/llama-swap releases (v278)
+│   └── llamacpp-rocm/      # not in git: github.com/lemonade-sdk/llamacpp-rocm (b1395, ubuntu-rocm-gfx120X)
 ├── models/                 # not in git: GGUF files + comfyui/ checkpoints shared by all modes
 ├── local-ai/
 │   ├── config/llama-swap.yaml      # full-context chat & vision models
@@ -61,15 +61,16 @@ homelab-ai
 | SearXNG | `127.0.0.1:8888`, `searxng:8080` in compose | web search for Open WebUI, JSON API |
 | openedai-speech | `127.0.0.1:8000` | TTS (localhost only), voice `gosia` (plus `darkman`, `bass`, `justyna`, `moj_glos`) |
 
-Models in `local` mode (RX 9070 XT, `llama.cpp` ROCm `b1381`):
+Models in `local` mode (RX 9070 XT, `llama.cpp` ROCm `b1395`):
 
 | llama-swap name | File (`models/`) | Context | Speed |
 |---|---|---|---|
 | `qwen3.6-35b-a3b` (opencode default) | `Qwen3.6-35B-A3B-UD-IQ3_S.gguf` | 64K | ~90 tok/s, thinks first |
 | `qwen3.6-35b-a3b-fast` | same file, `enable_thinking=false` | 64K | ~85 tok/s |
+| `flint-v1.1` | `flint-v1.1-UD-Q2_K_XL.gguf` | 64K | 39.8B MoE (2.5B active), coding agents & tool-calling |
 | `qwen3.8-27b` | `Qwen3.8-27B-UD-IQ4_XS.gguf` | 24K | ~34 tok/s, dense 27B 4-bit |
 | `gemma-4-26b-a4b` (+ vision) | `gemma-4-26B-A4B-it-UD-IQ4_XS.gguf` + `gemma-4-26B-A4B-it-mmproj-F16.gguf` | 16K | ~80 tok/s |
-| `bielik-11b-v3.1` | `Bielik-11B-v3.1-Instruct.Q6_K.gguf` | 32K | ~49 tok/s, Polish specialist (Q6_K) |
+| `bielik-11b-v3.2` | `Bielik-11B-v3.2-Instruct.Q6_K.gguf` | 32K | ~49 tok/s, Polish specialist (Q6_K, reasoning & tools) |
 | `gpt-oss-20b` | `gpt-oss-20b-MXFP4.gguf` | 32K | ~132 tok/s, native MXFP4 |
 
 Helper scripts (`local-ai/scripts/`):
@@ -85,17 +86,20 @@ Runs **ComfyUI** (`0.0.0.0:8188`) on PyTorch `2.14.1+rocm7.2` with full 16 GB VR
 
 - Switch to media mode: `homelab-ai media` → open `http://127.0.0.1:8188`.
 - Models live in `~/Projekty/personal/homelab-ai/models/comfyui/` (`checkpoints/`, `diffusion_models/`, `text_encoders/`, `clip_vision/`, `vae/`, `loras/`, `upscale_models/`, `latent_upscale_models/`).
-- Supported model profiles (matched 1:1 to ComfyUI 0.46+ built-in templates):
+- Supported model profiles (matched 1:1 to ComfyUI 0.47+ built-in templates):
   - **Z-Image-Turbo** (`z_image_turbo_bf16` + `qwen_3_4b` + `ae`) — template `image_z_image_turbo` (+ `upscaler` for `utility_z_image_turbo_2k_upscaler.app`)
-  - **FLUX.2 [klein] 4B / 9B FP8** (`flux-2-klein-4b` or `flux-2-klein-9b-fp8`) — templates `image_flux2_klein_text_to_image` / `image_flux2_klein_image_edit_9b_distilled`
-  - **Qwen-Image 2.1 Turbo INT8** (`qwen_image_2.1_turbo_int8_convrot` + `qwen3vl_8b_int8_convrot` + `qwen_image_2.1_vae_bf16`) — template `image_qwen_image_2_1_turbo_t2i`
+  - **SeedVR2 3B INT8** (`seedvr2_3b_int8_convrot` + `seedvr2_ema_vae_fp16`) — templates `utility_seedvr2_3b_int8_upscale_image` / `utility_seedvr2_3b_int8_upscale_video`
+  - **FLUX.3 Image Klein INT8** (`flux3-image-klein-int8-convrot` + `qwen3vl_4b_int8_convrot` + `qwen3.5_9b_flux3_prompt_upsampler_w4a8` + `flux2-vae`, gated HF) — templates `image_flux3_klein_distilled_t2i` / `image_flux3_klein_distilled_image_edit`
+  - **Qwen-Image 2.1 Turbo INT8** (`qwen_image_2.1_turbo_int8_convrot` + `qwen3vl_8b_int8_convrot` + `qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot` + `qwen_image_2.1_vae_bf16`) — templates `image_qwen_image_2_1_turbo_t2i` / `image_qwen_image_2_1_turbo_image_edit`
+  - **Krea 2 Turbo INT8** (`krea2_turbo_int8_convrot` + `qwen3vl_4b_fp8_scaled` + `qwen_image_vae` + `krea2_darkbrush`) — template `image_krea2_turbo_t2i_int8`
   - **ACE-Step 1.5 Turbo AIO** (`ace_step_1.5_turbo_aio.safetensors`) — template `audio_ace_step_1_5_checkpoint` (music + vocals)
+  - **MiniMax Music 3** (`minimax_music3_dit_fp16` + `minimax_music3_text_encoder_pruned_int8_convrot` + `minimax_music3_dav`) — template `audio_minimax_music_3`
   - **Wan 2.2 14B T2V / I2V** (FP8 high/low noise + 4-step LightX2V LoRAs + `wan_2.1_vae` + `umt5_xxl_fp8`) — templates `video_wan2_2_14B_t2v` / `video_wan2_2_14B_i2v` (set `enable_turbo_mode = true`)
   - **Wan 2.2 5B TI2V** (`wan2.2_ti2v_5B_fp16` + `wan2.2_vae`) — template `video_wan2_2_5B_ti2v`
   - **HunyuanVideo 1.5 I2V (720p) / T2V (480p) FP8** (`hunyuanvideo1.5_*_cfg_distilled_fp8_scaled` + `qwen_2.5_vl_7b_fp8_scaled` + `byt5` + `sigclip_vision` + `hunyuanvideo15_vae_fp16`) — templates `video_hunyuan_video_1.5_720p_i2v` / `video_hunyuan_video_1.5_720p_t2v`
 - Download / re-verify models anytime with:
   ```bash
-  homelab-ai models get <z-image-turbo|upscaler|flux2-klein|flux2-klein-9b|qwen-image|ace-step-1.5|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v|juggernaut-xl>
+  homelab-ai models get <z-image-turbo|upscaler|seedvr2|flux3-klein|flux2-klein-9b|qwen-image|krea2|ace-step-1.5|minimax-music-3|wan2.2-5b|wan2.2-14b|wan2.2-14b-i2v|hunyuan1.5-i2v|hunyuan1.5-t2v>
   ```
 - Generated images/videos are saved to `~/Projekty/personal/homelab-ai/media-ai/output/`.
 

@@ -8,7 +8,7 @@ apiKeys:
 # logs:
 #   level: "info"
 
-# RX 9070 XT 16 GB, llama.cpp ROCm gfx120X (lemonade-sdk b1381).
+# RX 9070 XT 16 GB, llama.cpp ROCm gfx120X (lemonade-sdk b1395).
 # All models fit completely in VRAM (-ngl 99); q8_0 KV cache where context is tight.
 # -lm none: default mmap loading hangs on MoE models (Qwen3.6, Gemma 4) with ROCm builds.
 models:
@@ -47,6 +47,24 @@ models:
       --temp 0.7 --top-p 0.80 --top-k 20 --min-p 0.0 --presence-penalty 1.5
     env:
       - 'LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"enable_thinking":false}'
+    proxy: "http://127.0.0.1:${PORT}"
+    ttl: 300
+
+  # Fast coding-agent MoE (Recursive Flint v1.1): 39.8B total, 2.5B active, 256K native context
+  # Dynamic Q2_K_XL (13.6 GB) fits in 16 GB VRAM with 64K context and strong tool-calling reliability
+  flint-v1.1:
+    cmd: >
+      /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
+      -m /home/whoami/Projekty/personal/homelab-ai/models/flint-v1.1-UD-Q2_K_XL.gguf
+      --port ${PORT}
+      --host 127.0.0.1
+      -ngl 99
+      -lm none
+      -c 65536
+      -fa on
+      -ctk q8_0 -ctv q8_0
+      --jinja
+      --temp 1.0 --top-p 0.95 --top-k 20
     proxy: "http://127.0.0.1:${PORT}"
     ttl: 300
 
@@ -89,11 +107,11 @@ models:
     proxy: "http://127.0.0.1:${PORT}"
     ttl: 300
 
-  # Polish language specialist: Bielik 11B v3.1 Instruct (Q6_K, full native 32K context)
-  bielik-11b-v3.1:
+  # Polish language specialist: Bielik 11B v3.2 Instruct (Q6_K, full native 32K context)
+  bielik-11b-v3.2:
     cmd: >
       /home/whoami/Projekty/personal/homelab-ai/bin/llamacpp-rocm/llama-server
-      -m /home/whoami/Projekty/personal/homelab-ai/models/Bielik-11B-v3.1-Instruct.Q6_K.gguf
+      -m /home/whoami/Projekty/personal/homelab-ai/models/Bielik-11B-v3.2-Instruct.Q6_K.gguf
       --port ${PORT}
       --host 127.0.0.1
       -ngl 99
