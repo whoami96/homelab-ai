@@ -1,8 +1,0 @@
-[Unit]
-Description=local-ai: chat / opencode (llama-swap, Open WebUI, TTS, SearXNG)
-# One AI mode at a time on the 16 GB GPU: starting this stops the others
-Conflicts=media-ai.target
-Wants=local-ai-llama-swap.service local-ai-containers.service
-
-[Install]
-WantedBy=default.target

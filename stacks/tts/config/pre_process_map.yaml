@@ -1,0 +1,5 @@
+# regex pairs to clean the text before speaking
+- - ([^.])\.$
+  - \1
+- - '&amp;'
+  - '&'

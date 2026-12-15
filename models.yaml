@@ -1,0 +1,430 @@
+# Single source of truth for all LLM (llama-swap / OpenCode) and Media (ComfyUI) models.
+# Run `homelab-ai models sync` after editing to regenerate llama-swap.yaml and opencode.json.
+
+llm:
+  qwen4-35b-a3b:
+    name: "[homelab] Qwen 4 35B (Agent)"
+    description: "Primary coding agent (GSQ-RCO IQ3_XXS, 13.07 GiB VRAM, Dec 7 MTP, PL LoRA)"
+    context: 65536
+    output: 16384
+    ttl: 300
+    reasoning: true
+    tools: true
+    files:
+      model:
+        url: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+        filename: Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+      ple:
+        url: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
+        filename: Qwen4-35B-A3B-ngram-Q8_0.gguf
+      lora:
+        url: https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA/resolve/main/qwen4-35b-a3b-multilingual-fix.gguf
+        filename: qwen4-35b-a3b-multilingual-fix.gguf
+      mmproj:
+        url: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf
+        filename: mmproj-Qwen4-35B-A3B-BF16.gguf
+    args:
+      - "-ngl"
+      - "99"
+      - "-ncmoe"
+      - "3"
+      - "-np"
+      - "1"
+      - "-lm"
+      - "mmap"
+      - "-lzm"
+      - "on"
+      - "-ot"
+      - "per_layer_token_embd=CPU"
+      - "-ub"
+      - "256"
+      - "-fa"
+      - "on"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "--spec-type"
+      - "draft-mtp"
+      - "--spec-draft-n-max"
+      - "3"
+      - "--reasoning-effort"
+      - "high"
+      - "--jinja"
+      - "--temp"
+      - "1.0"
+      - "--top-p"
+      - "0.95"
+      - "--top-k"
+      - "20"
+      - "--min-p"
+      - "0.0"
+    variants:
+      fast:
+        id: qwen4-35b-a3b-fast
+        name: "[homelab] Qwen 4 35B Fast"
+        reasoning: false
+        context: 65536
+        output: 16384
+        args:
+          - "-ngl"
+          - "99"
+          - "-ncmoe"
+          - "3"
+          - "-np"
+          - "1"
+          - "-lm"
+          - "mmap"
+          - "-lzm"
+          - "on"
+          - "-ot"
+          - "per_layer_token_embd=CPU"
+          - "-ub"
+          - "256"
+          - "-fa"
+          - "on"
+          - "-ctk"
+          - "q8_0"
+          - "-ctv"
+          - "q8_0"
+          - "--spec-type"
+          - "draft-mtp"
+          - "--spec-draft-n-max"
+          - "3"
+          - "--reasoning"
+          - "off"
+          - "--jinja"
+          - "--temp"
+          - "0.7"
+          - "--top-p"
+          - "0.80"
+          - "--top-k"
+          - "20"
+          - "--min-p"
+          - "0.0"
+      vision:
+        id: qwen4-35b-a3b-vision
+        name: "[homelab] Qwen 4 35B Vision"
+        vision: true
+        reasoning: true
+        context: 32768
+        output: 8192
+        args:
+          - "-ngl"
+          - "99"
+          - "-ncmoe"
+          - "5"
+          - "-np"
+          - "1"
+          - "-lm"
+          - "mmap"
+          - "-lzm"
+          - "on"
+          - "-ot"
+          - "per_layer_token_embd=CPU"
+          - "-ub"
+          - "256"
+          - "-fa"
+          - "on"
+          - "-ctk"
+          - "q8_0"
+          - "-ctv"
+          - "q8_0"
+          - "--reasoning-effort"
+          - "high"
+          - "--jinja"
+          - "--temp"
+          - "1.0"
+          - "--top-p"
+          - "0.95"
+          - "--top-k"
+          - "20"
+          - "--min-p"
+          - "0.0"
+
+  qwen3.8-27b:
+    name: "[homelab] Qwen 3.8 27B"
+    description: "Dense 27B 4-bit (~34 tok/s, strict instruction following)"
+    context: 24576
+    output: 16384
+    ttl: 300
+    reasoning: true
+    tools: true
+    files:
+      model:
+        url: https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-IQ4_XS.gguf
+        filename: Qwen3.8-27B-UD-IQ4_XS.gguf
+    args:
+      - "-ngl"
+      - "99"
+      - "-lm"
+      - "none"
+      - "-ub"
+      - "256"
+      - "-fa"
+      - "on"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "--jinja"
+      - "--temp"
+      - "1.0"
+      - "--top-p"
+      - "0.95"
+      - "--top-k"
+      - "20"
+      - "--min-p"
+      - "0.0"
+
+  gemma-4-26b-a4b:
+    name: "[homelab] Gemma 4 26B Vision"
+    description: "General assistant + vision (~80 tok/s, MoE 26B / 4B active)"
+    context: 16384
+    output: 8192
+    ttl: 300
+    reasoning: true
+    vision: true
+    tools: true
+    files:
+      model:
+        url: https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+        filename: gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+      mmproj:
+        url: https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/mmproj-F16.gguf
+        filename: gemma-4-26B-A4B-it-mmproj-F16.gguf
+    args:
+      - "-ngl"
+      - "99"
+      - "-lm"
+      - "none"
+      - "-ub"
+      - "256"
+      - "-fa"
+      - "on"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "--jinja"
+      - "--temp"
+      - "1.0"
+      - "--top-p"
+      - "0.95"
+      - "--top-k"
+      - "64"
+
+  bielik-11b-v3.2:
+    name: "[homelab] Bielik 11B v3.2 PL"
+    description: "Polish language specialist (Q6_K, ~49 tok/s, 32K context)"
+    context: 32768
+    output: 8192
+    ttl: 300
+    reasoning: true
+    tools: true
+    files:
+      model:
+        url: https://huggingface.co/speakleash/Bielik-11B-v3.2-Instruct-GGUF/resolve/main/Bielik-11B-v3.2-Instruct.Q6_K.gguf
+        filename: Bielik-11B-v3.2-Instruct.Q6_K.gguf
+    args:
+      - "-ngl"
+      - "99"
+      - "-lm"
+      - "none"
+      - "-fa"
+      - "on"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "--jinja"
+
+  gpt-oss-20b:
+    name: "[homelab] GPT-OSS 20B"
+    description: "Fast native MXFP4 reasoning & tool-calling (~132 tok/s)"
+    context: 32768
+    output: 8192
+    ttl: 300
+    reasoning: true
+    tools: true
+    files:
+      model:
+        url: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-mxfp4.gguf
+        filename: gpt-oss-20b-MXFP4.gguf
+    args:
+      - "-ngl"
+      - "99"
+      - "-lm"
+      - "none"
+      - "-fa"
+      - "auto"
+      - "--jinja"
+
+media:
+  z-image-turbo:
+    description: "Z-Image-Turbo 6B BF16 (8 steps, photorealism, Apache 2.0)"
+    templates: ["image_z_image_turbo"]
+    files:
+      - path: text_encoders/qwen_3_4b.safetensors
+        url: https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors
+      - path: vae/ae.safetensors
+        url: https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors
+      - path: diffusion_models/z_image_turbo_bf16.safetensors
+        url: https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors
+
+  upscaler:
+    description: "RealESRGAN x4plus for Z-Image-Turbo 2K Upscaler"
+    templates: ["utility_z_image_turbo_2k_upscaler.app"]
+    files:
+      - path: upscale_models/RealESRGAN_x4plus.safetensors
+        url: https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors
+
+  seedvr2:
+    description: "SeedVR2 3B INT8 diffusion image & video upscaler"
+    templates: ["utility_seedvr2_3b_int8_upscale_image", "utility_seedvr2_3b_int8_upscale_video"]
+    files:
+      - path: diffusion_models/seedvr2_3b_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors
+      - path: vae/seedvr2_ema_vae_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors
+
+  flux3-klein:
+    description: "FLUX.3 Image Klein INT8 (T2I, multi-ref edit, layout)"
+    gated_repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy
+    templates: ["image_flux3_klein_distilled_t2i", "image_flux3_klein_distilled_image_edit"]
+    files:
+      - path: diffusion_models/flux3-image-klein-int8-convrot.safetensors
+        url: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors
+      - path: text_encoders/qwen3vl_4b_int8_convrot.safetensors
+        url: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors
+      - path: text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors
+        url: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors
+      - path: vae/flux2-vae.safetensors
+        url: https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
+
+  flux2-klein-9b:
+    description: "FLUX.2 [klein] 9B FP8 (4 steps, T2I & edit)"
+    gated_repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8
+    files:
+      - path: text_encoders/qwen_3_8b_fp8mixed.safetensors
+        url: https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors
+      - path: vae/flux2-vae.safetensors
+        url: https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
+      - path: vae/full_encoder_small_decoder.safetensors
+        url: https://huggingface.co/black-forest-labs/FLUX.2-small-decoder/resolve/main/full_encoder_small_decoder.safetensors
+      - path: diffusion_models/flux-2-klein-9b-fp8.safetensors
+        url: https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors
+
+  qwen-image:
+    description: "Qwen-Image 2.1 Turbo INT8 (T2I + text rendering + Image Edit)"
+    templates: ["image_qwen_image_2_1_turbo_t2i", "image_qwen_image_2_1_turbo_image_edit"]
+    files:
+      - path: diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+      - path: text_encoders/qwen3vl_8b_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors
+      - path: text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors
+      - path: vae/qwen_image_2.1_vae_bf16.safetensors
+        url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors
+
+  krea2:
+    description: "Krea 2 Turbo INT8 (fast aesthetic T2I + Darkbrush LoRA)"
+    templates: ["image_krea2_turbo_t2i_int8"]
+    files:
+      - path: diffusion_models/krea2_turbo_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors
+      - path: text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+      - path: vae/qwen_image_vae.safetensors
+        url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors
+      - path: loras/krea2_darkbrush.safetensors
+        url: https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_darkbrush.safetensors
+
+  ideogram-4.6:
+    description: "Ideogram 4.6 Dev INT8 (T2I, typography & multi-ref edit)"
+    gated_repo: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy
+    templates: ["image_ideogram_4_6_text_to_image", "image_ideogram_4_6_image_edit"]
+    files:
+      - path: diffusion_models/ideogram_4.6_int8_convrot.safetensors
+        url: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/diffusion_models/ideogram_4.6_int8_convrot.safetensors
+      - path: loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors
+        url: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors
+      - path: text_encoders/qwen3vl_8b_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors
+      - path: vae/flux2-vae.safetensors
+        url: https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
+
+  ace-step-1.5:
+    description: "ACE-Step 1.5 Turbo AIO (music + vocals generation)"
+    templates: ["audio_ace_step_1_5_checkpoint"]
+    files:
+      - path: checkpoints/ace_step_1.5_turbo_aio.safetensors
+        url: https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/ace_step_1.5_turbo_aio.safetensors
+
+  minimax-music-3:
+    description: "MiniMax Music 3 (music + vocals generation)"
+    templates: ["audio_minimax_music_3"]
+    files:
+      - path: diffusion_models/minimax_music3_dit_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/diffusion_models/minimax_music3_dit_fp16.safetensors
+      - path: text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors
+      - path: vae/minimax_music3_dav.safetensors
+        url: https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/vae/minimax_music3_dav.safetensors
+
+  wan2.2-5b:
+    description: "Wan 2.2 5B TI2V (text/image-to-video for 16 GB VRAM)"
+    templates: ["video_wan2_2_5B_ti2v"]
+    files:
+      - path: text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+      - path: vae/wan2.2_vae.safetensors
+        url: https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors
+      - path: diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+
+  hunyuan1.5-i2v:
+    description: "HunyuanVideo 1.5 720p I2V CFG-distilled FP8"
+    templates: ["video_hunyuan_video_1.5_720p_i2v"]
+    files:
+      - path: text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
+      - path: text_encoders/byt5_small_glyphxl_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors
+      - path: vae/hunyuanvideo15_vae_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/vae/hunyuanvideo15_vae_fp16.safetensors
+      - path: clip_vision/sigclip_vision_patch14_384.safetensors
+        url: https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors
+      - path: diffusion_models/hunyuanvideo1.5_720p_i2v_cfg_distilled_fp8_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_720p_i2v_cfg_distilled_fp8_scaled.safetensors
+
+  hunyuan1.5-t2v:
+    description: "HunyuanVideo 1.5 480p T2V CFG-distilled FP8"
+    templates: ["video_hunyuan_video_1.5_720p_t2v"]
+    files:
+      - path: text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
+      - path: text_encoders/byt5_small_glyphxl_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors
+      - path: vae/hunyuanvideo15_vae_fp16.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/vae/hunyuanvideo15_vae_fp16.safetensors
+      - path: diffusion_models/hunyuanvideo1.5_480p_t2v_cfg_distilled_fp8_scaled.safetensors
+        url: https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_480p_t2v_cfg_distilled_fp8_scaled.safetensors
+
+  ltx-2.5:
+    description: "LTX-2.5 22B INT8 + Gemma 4 (needs >32 GB RAM)"
+    gated_repo: https://huggingface.co/Lightricks/LTX-2.5
+    files:
+      - path: diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors
+        url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors
+      - path: vae/ltx-2.5-video-vae-bf16.safetensors
+        url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors
+      - path: vae/ltx-2.5-audio-vae-bf16.safetensors
+        url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-audio-vae-bf16.safetensors
+      - path: latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
+        url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
+      - path: text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors
+        url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors
+      - path: text_encoders/gemma4_e2b_it_int8_convrot.safetensors
+        url: https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors

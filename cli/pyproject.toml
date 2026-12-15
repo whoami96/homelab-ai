@@ -1,0 +1,26 @@
+[project]
+name = "homelab-ai"
+version = "2.0.0"
+description = "Functional Python CLI for local AI stack (ROCm, llama-swap, ComfyUI, Podman Quadlets)"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.15",
+    "rich>=13.9",
+    "httpx>=0.28",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+homelab-ai = "homelab_ai.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["homelab_ai"]

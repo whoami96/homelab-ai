@@ -1,0 +1,59 @@
+# homelab-ai v2 stack configuration (copy to stack.yaml and customize for your host)
+# Example tuned for: Fedora 45, Radeon RX 9070 XT 16 GB, 32 GB RAM
+host:
+  name: my-ai-host
+  data_dir: /data/homelab-ai-data
+  lan_api_url: http://192.168.1.100:8080/v1
+
+ports:
+  llama_swap: 8080
+  open_webui: 3000
+  searxng: 8888
+  tts: 8000
+  comfyui: 8188
+
+gpu:
+  vram_gb: 16
+  rocm_arch: gfx120X
+  comfyui_env:
+    TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL: "1"
+  comfyui_args:
+    - "--use-pytorch-cross-attention"
+    - "--reserve-vram"
+    - "0.8"
+    - "--disable-smart-memory"
+    - "--disable-pinned-memory"
+    - "--cache-none"
+
+memory_limits:
+  # Keep ~6 GiB RAM reserved for OS / desktop / SSH on a 32 GiB host; no zram0 swap thrashing.
+  gpu_high: 22G
+  gpu_max: 25G
+  open_webui_max: 4G
+  tts_max: 2G
+  searxng_max: 512M
+
+containers:
+  network: local-ai
+  open_webui_image: ghcr.io/open-webui/open-webui:main
+  open_webui_volume: open-webui_open-webui-data
+  searxng_image: docker.io/searxng/searxng:latest
+  tts_image: ghcr.io/matatonic/openedai-speech:latest
+  whisper_language: pl
+  whisper_model: large-v3-turbo
+  tts_voice: gosia
+
+secrets:
+  openbao_addr: https://bao.example.com
+  openbao_path: secret/homelab-ai/my-ai-host
+  opencode_key_file: ~/.config/opencode/llama-swap.key
+
+opencode:
+  config_file: ~/.config/opencode/opencode.json
+  default_model: qwen4-35b-a3b
+
+ops:
+  obsidian_wiki_dir: ~/Documents/obsidian/wiki
+  obsidian_kb_name: "Obsidian wiki"
+  backup_dir: /mnt/backups/open-webui
+  backup_keep: 14
