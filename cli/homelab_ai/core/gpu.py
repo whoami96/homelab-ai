@@ -1,8 +1,8 @@
 """GPU VRAM/GTT, system RAM, network IP, and process-release helpers."""
 
-from pathlib import Path
 import socket
 import time
+from pathlib import Path
 from typing import NamedTuple
 
 from homelab_ai.core.shell import run

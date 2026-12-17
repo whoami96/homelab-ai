@@ -1,11 +1,11 @@
 """Operational helpers: obsidian sync, Open WebUI backup, TTS cache cleanup."""
 
-from datetime import datetime
 import os
-from pathlib import Path
 import tarfile
 import tempfile
 import time
+from datetime import datetime
+from pathlib import Path
 
 import typer
 
@@ -26,7 +26,9 @@ from open_webui.utils.auth import create_token
 
 kb_name = sys.argv[1]
 con = sqlite3.connect("/app/backend/data/webui.db")
-user_row = con.execute("SELECT u.id, a.session_stamp FROM user u JOIN auth a ON u.id = a.id WHERE u.role='admin' LIMIT 1").fetchone()
+user_row = con.execute(
+    "SELECT u.id, a.session_stamp FROM user u JOIN auth a ON u.id = a.id WHERE u.role='admin' LIMIT 1"
+).fetchone()
 if not user_row:
     raise SystemExit("No admin account found in Open WebUI")
 user_id, session_stamp = user_row
@@ -99,7 +101,10 @@ with tempfile.TemporaryDirectory() as tmpdir:
             req = urllib.request.Request(
                 "http://127.0.0.1:8080/api/v1/files/?process=true&process_in_background=false",
                 data=body,
-                headers={"Authorization": f"Bearer {token}", "Content-Type": f"multipart/form-data; boundary={boundary}"},
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Content-Type": f"multipart/form-data; boundary={boundary}",
+                },
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=120) as resp:
@@ -124,7 +129,10 @@ with tempfile.TemporaryDirectory() as tmpdir:
                 api("POST", f"/api/v1/notes/{note_id}/update", note_payload)
                 notes_updated += 1
 
-print(f"Done: RAG Knowledge +{kb_added} (total {len(existing_kb_files) + kb_added}), Notes +{notes_added} added / {notes_updated} updated.")
+print(
+    f"Done: RAG Knowledge +{kb_added} (total {len(existing_kb_files) + kb_added}), "
+    f"Notes +{notes_added} added / {notes_updated} updated."
+)
 """
 
 
@@ -229,11 +237,7 @@ def cmd_tts_clean(
         return
 
     cutoff = (time.time() - days * 86400) if days is not None else None
-    files = [
-        p
-        for p in cache_dir.rglob("*")
-        if p.is_file() and (cutoff is None or p.stat().st_mtime < cutoff)
-    ]
+    files = [p for p in cache_dir.rglob("*") if p.is_file() and (cutoff is None or p.stat().st_mtime < cutoff)]
     if not files:
         console.print("No cached TTS audio files to remove.")
         return

@@ -6,10 +6,10 @@ import time
 from typing import Any
 
 import httpx
+import typer
 from rich.live import Live
 from rich.panel import Panel
 from rich.table import Table
-import typer
 
 from homelab_ai.commands.modes import active_mode, default_mode, running_models, target_unit
 from homelab_ai.core import gpu, paths, secrets
@@ -118,7 +118,9 @@ def _render_top_panel(stack: dict[str, Any]) -> Panel:
     else:
         tbl.add_row("Status", "[dim]GPU idle (off)[/dim]")
 
-    return Panel(tbl, title="[bold]homelab-ai top[/bold] [dim](Ctrl+C to exit)[/dim]", border_style="cyan", expand=False)
+    return Panel(
+        tbl, title="[bold]homelab-ai top[/bold] [dim](Ctrl+C to exit)[/dim]", border_style="cyan", expand=False
+    )
 
 
 def cmd_top() -> None:

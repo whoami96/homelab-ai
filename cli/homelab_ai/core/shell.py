@@ -1,9 +1,9 @@
 """Subprocess, systemd, podman, and dry-run helpers."""
 
-from pathlib import Path
 import shlex
 import subprocess
-from typing import Sequence
+from collections.abc import Sequence
+from pathlib import Path
 
 from rich.console import Console
 

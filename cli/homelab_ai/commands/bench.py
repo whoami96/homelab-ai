@@ -3,8 +3,8 @@
 import time
 
 import httpx
-from rich.table import Table
 import typer
+from rich.table import Table
 
 from homelab_ai.commands.modes import active_mode
 from homelab_ai.core import gpu, secrets
@@ -28,8 +28,14 @@ def cmd_bench(
     headers = {"Authorization": f"Bearer {key}"} if key else {}
 
     prompts = [
-        ("Code (EN)", "Write a concise Python function implementing binary search with type hints and edge-case handling."),
-        ("Polski (PL)", "Wyjaśnij w 4 krótkich zdaniach po polsku, jak działa pamięć VRAM i GTT na kartach AMD w Linuksie."),
+        (
+            "Code (EN)",
+            "Write a concise Python function implementing binary search with type hints and edge-case handling.",
+        ),
+        (
+            "Polski (PL)",
+            "Wyjaśnij w 4 krótkich zdaniach po polsku, jak działa pamięć VRAM i GTT na kartach AMD w Linuksie.",
+        ),
     ]
 
     tbl = Table(title=f"Benchmark: {model_id}")

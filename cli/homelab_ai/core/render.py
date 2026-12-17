@@ -1,8 +1,8 @@
 """Pure config generators: llama-swap.yaml, opencode.json, ComfyUI paths, Quadlets, systemd units."""
 
 import json
-from pathlib import Path
 import shlex
+from pathlib import Path
 from typing import Any
 
 import yaml
@@ -274,10 +274,7 @@ def render_quadlets(stack: dict[str, Any]) -> dict[str, str]:
 
     return {
         f"{net_name}.network": (
-            f"[Unit]\n"
-            f"Description=homelab-ai Podman network ({net_name})\n\n"
-            f"[Network]\n"
-            f"NetworkName={net_name}\n"
+            f"[Unit]\nDescription=homelab-ai Podman network ({net_name})\n\n[Network]\nNetworkName={net_name}\n"
         ),
         "openedai-speech.container": (
             f"[Unit]\n"
@@ -361,9 +358,7 @@ def render_systemd_units(stack: dict[str, Any]) -> dict[str, str]:
     gen = paths.generated_dir(stack)
     comfy = paths.comfyui_root(stack)
     env_path = paths.env_file(stack)
-    comfy_env_lines = "\n".join(
-        f"Environment={k}={v}" for k, v in stack["gpu"].get("comfyui_env", {}).items()
-    )
+    comfy_env_lines = "\n".join(f"Environment={k}={v}" for k, v in stack["gpu"].get("comfyui_env", {}).items())
     comfy_extra_args = " ".join(shlex.quote(a) for a in stack["gpu"].get("comfyui_args", []))
 
     return {

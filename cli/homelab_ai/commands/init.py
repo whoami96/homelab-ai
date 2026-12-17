@@ -1,8 +1,8 @@
 """Idempotent setup command: creates dirs, renders Quadlets & systemd units, syncs configs."""
 
 import os
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 import typer
 

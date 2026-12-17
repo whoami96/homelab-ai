@@ -71,7 +71,9 @@ def cmd_restart() -> None:
     """Restart the active GPU service (reloads llama-swap.yaml or ComfyUI)."""
     cur = active_mode()
     if cur == "off":
-        err_console.print("No GPU mode is active. Run [bold]homelab-ai local[/bold] or [bold]homelab-ai media[/bold] first.")
+        err_console.print(
+            "No GPU mode is active. Run [bold]homelab-ai local[/bold] or [bold]homelab-ai media[/bold] first."
+        )
         raise typer.Exit(1)
     svc = "local-ai-llama-swap.service" if cur == "local" else "media-ai-comfyui.service"
     console.print(f"→ restarting [bold]{svc}[/bold] ({cur} mode)...")
@@ -86,7 +88,9 @@ def cmd_restart() -> None:
 
 
 def cmd_off(
-    all_services: bool = typer.Option(False, "--all", "-a", help="Also stop CPU containers (Open WebUI, SearXNG, TTS)."),
+    all_services: bool = typer.Option(
+        False, "--all", "-a", help="Also stop CPU containers (Open WebUI, SearXNG, TTS)."
+    ),
     quiet: bool = typer.Option(False, "--quiet", "-q", help="Minimal output (ideal for Steam launch options)."),
 ) -> None:
     """Free the GPU (fast-path no-op if already off; ideal before gaming)."""
@@ -130,10 +134,12 @@ def cmd_unload() -> None:
             resp.raise_for_status()
     except httpx.HTTPError as e:
         err_console.print(f"[red]✗ Could not unload model via llama-swap:[/red] {e}")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from e
     gpu.wait_gpu_release(timeout_s=3.0)
     vram = gpu.get_vram_mb()
-    console.print(f"[green]✓[/green] Unloaded GPU model. VRAM: {vram.used_mb} / {vram.total_mb} MB (GTT: {vram.gtt_mb} MB)")
+    console.print(
+        f"[green]✓[/green] Unloaded GPU model. VRAM: {vram.used_mb} / {vram.total_mb} MB (GTT: {vram.gtt_mb} MB)"
+    )
 
 
 def cmd_switch() -> None:

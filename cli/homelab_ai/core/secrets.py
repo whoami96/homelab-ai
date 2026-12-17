@@ -1,8 +1,8 @@
 """Local secrets reading/writing (OpenBao-synced .env, API key, HF token)."""
 
 import os
-from pathlib import Path
 import tempfile
+from pathlib import Path
 from typing import Any
 
 from homelab_ai.core import paths
@@ -57,10 +57,6 @@ def _atomic_write_secret(target: Path, content: str) -> None:
 
 def write_secrets(stack: dict[str, Any], llama_key: str, searx_secret: str) -> None:
     # OPENAI_API_KEY mirrors LLAMA_SWAP_API_KEY so Open WebUI Quadlet reads it directly via EnvironmentFile
-    env_text = (
-        f"LLAMA_SWAP_API_KEY={llama_key}\n"
-        f"OPENAI_API_KEY={llama_key}\n"
-        f"SEARXNG_SECRET={searx_secret}\n"
-    )
+    env_text = f"LLAMA_SWAP_API_KEY={llama_key}\nOPENAI_API_KEY={llama_key}\nSEARXNG_SECRET={searx_secret}\n"
     _atomic_write_secret(paths.env_file(stack), env_text)
     _atomic_write_secret(paths.opencode_key_file(stack), llama_key)

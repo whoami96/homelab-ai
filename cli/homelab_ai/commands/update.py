@@ -1,11 +1,11 @@
 """Component updates: llama-swap, llamacpp-rocm, ComfyUI, and Podman Quadlet containers."""
 
-from pathlib import Path
 import re
 import shutil
 import tarfile
 import tempfile
 import zipfile
+from pathlib import Path
 
 import httpx
 import typer
@@ -30,7 +30,11 @@ def update_llama_swap() -> None:
         data = client.get("https://api.github.com/repos/mostlygeek/llama-swap/releases/latest").json()
     latest = data.get("tag_name")
     url = next(
-        (a["browser_download_url"] for a in data.get("assets", []) if re.search(r"linux.*amd64\.tar\.gz$", a["name"], re.I)),
+        (
+            a["browser_download_url"]
+            for a in data.get("assets", [])
+            if re.search(r"linux.*amd64\.tar\.gz$", a["name"], re.I)
+        ),
         None,
     )
     if not latest or not url:
@@ -49,7 +53,7 @@ def update_llama_swap() -> None:
         archive = Path(tmp) / "llama-swap.tar.gz"
         hf.download_file(url, archive)
         with tarfile.open(archive) as tf:
-            tf.extractall(tmp)
+            tf.extractall(tmp, filter="data")
         was_active = is_unit_active("local-ai-llama-swap.service")
         if was_active:
             systemctl("stop", "local-ai-llama-swap.service")
@@ -107,7 +111,7 @@ def update_llamacpp() -> None:
         zpath = Path(tmp) / "llamacpp.zip"
         hf.download_file(url, zpath)
         with zipfile.ZipFile(zpath) as zf:
-            zf.extractall(new_dir)
+            zf.extractall(new_dir)  # noqa: S202
     for exe in new_dir.iterdir():
         if exe.is_file() and (exe.name.startswith("llama-") or exe.name.startswith("ggml-")):
             exe.chmod(0o755)

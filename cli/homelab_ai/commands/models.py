@@ -1,13 +1,13 @@
 """Model catalog management: list, add, new, remove, sync, prune."""
 
 import json
-from pathlib import Path
 import shutil
+from pathlib import Path
 from typing import Any
 
+import typer
 from rich.markup import escape
 from rich.table import Table
-import typer
 
 from homelab_ai.core import config, hf, paths, render, secrets
 from homelab_ai.core.shell import console, err_console, is_dry_run, is_unit_active, systemctl
@@ -173,7 +173,7 @@ def cmd_new(
         gated, files = hf.list_repo_files(repo, token=token)
     except Exception as e:
         err_console.print(f"[red]✗ Failed to query HuggingFace API:[/red] {e}")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from e
 
     ggufs = [f for f in files if f["filename"].endswith(".gguf") and "mmproj" not in f["filename"].lower()]
     mmprojs = [f for f in files if f["filename"].endswith(".gguf") and "mmproj" in f["filename"].lower()]
@@ -189,7 +189,13 @@ def cmd_new(
     tbl.add_column("Fit")
     for idx, f in enumerate(ggufs, 1):
         gb = f["size"] / (1024**3)
-        fit = "[green]fits[/green]" if gb <= vram_gb - 1.5 else "[yellow]tight[/yellow]" if gb <= vram_gb else "[red]too big[/red]"
+        fit = (
+            "[green]fits[/green]"
+            if gb <= vram_gb - 1.5
+            else "[yellow]tight[/yellow]"
+            if gb <= vram_gb
+            else "[red]too big[/red]"
+        )
         tbl.add_row(str(idx), f["filename"], f"{gb:.2f} GB", fit)
     console.print(tbl)
 

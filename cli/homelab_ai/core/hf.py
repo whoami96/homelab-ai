@@ -51,41 +51,43 @@ def download_file(url: str, dest: Path, token: str = "", gated_repo: str = "") -
     if resume_pos > 0:
         headers["Range"] = f"bytes={resume_pos}-"
 
-    with httpx.Client(timeout=httpx.Timeout(30.0, read=120.0), follow_redirects=True) as client:
-        with client.stream("GET", url, headers=headers) as resp:
-            if resp.status_code in (401, 403):
-                repo_hint = gated_repo or url
-                err_console.print(
-                    f"[red]✗ Access denied (HTTP {resp.status_code}) for {dest.name}[/red]\n"
-                    f"  1) Accept license at: {repo_hint}\n"
-                    f"  2) Ensure HF token is set (HF_TOKEN or ~/.cache/huggingface/token)"
-                )
-                return False
-            if resp.status_code == 416 and resume_pos > 0:
-                part.replace(dest)
-                dest.chmod(0o644)
-                return True
-            resp.raise_for_status()
+    with (
+        httpx.Client(timeout=httpx.Timeout(30.0, read=120.0), follow_redirects=True) as client,
+        client.stream("GET", url, headers=headers) as resp,
+    ):
+        if resp.status_code in (401, 403):
+            repo_hint = gated_repo or url
+            err_console.print(
+                f"[red]✗ Access denied (HTTP {resp.status_code}) for {dest.name}[/red]\n"
+                f"  1) Accept license at: {repo_hint}\n"
+                f"  2) Ensure HF token is set (HF_TOKEN or ~/.cache/huggingface/token)"
+            )
+            return False
+        if resp.status_code == 416 and resume_pos > 0:
+            part.replace(dest)
+            dest.chmod(0o644)
+            return True
+        resp.raise_for_status()
 
-            is_resumed = resp.status_code == 206 and resume_pos > 0
-            content_len = int(resp.headers.get("content-length", "0"))
-            total = (resume_pos + content_len) if is_resumed else content_len
-            mode = "ab" if is_resumed else "wb"
-            initial = resume_pos if is_resumed else 0
+        is_resumed = resp.status_code == 206 and resume_pos > 0
+        content_len = int(resp.headers.get("content-length", "0"))
+        total = (resume_pos + content_len) if is_resumed else content_len
+        mode = "ab" if is_resumed else "wb"
+        initial = resume_pos if is_resumed else 0
 
-            with Progress(
-                TextColumn("[cyan]{task.description}[/cyan]"),
-                BarColumn(),
-                DownloadColumn(),
-                TransferSpeedColumn(),
-                TimeRemainingColumn(),
-                console=console,
-            ) as progress:
-                task = progress.add_task(dest.name, total=total or None, completed=initial)
-                with part.open(mode) as f:
-                    for chunk in resp.iter_bytes(chunk_size=1024 * 1024):
-                        f.write(chunk)
-                        progress.update(task, advance=len(chunk))
+        with Progress(
+            TextColumn("[cyan]{task.description}[/cyan]"),
+            BarColumn(),
+            DownloadColumn(),
+            TransferSpeedColumn(),
+            TimeRemainingColumn(),
+            console=console,
+        ) as progress:
+            task = progress.add_task(dest.name, total=total or None, completed=initial)
+            with part.open(mode) as f:
+                for chunk in resp.iter_bytes(chunk_size=1024 * 1024):
+                    f.write(chunk)
+                    progress.update(task, advance=len(chunk))
 
     part.replace(dest)
     dest.chmod(0o644)

@@ -71,7 +71,9 @@ def cmd_pull() -> None:
         raise typer.Exit(1)
 
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] write secrets to {paths.env_file(stack)} and {paths.opencode_key_file(stack)}")
+        console.print(
+            f"[dim][dry-run][/dim] write secrets to {paths.env_file(stack)} and {paths.opencode_key_file(stack)}"
+        )
         return
     secrets.write_secrets(stack, llama_key, searx_secret)
     console.print(f"[green]✓[/green] Synced secrets from OpenBao ({bao_path}):")

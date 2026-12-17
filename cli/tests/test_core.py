@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from homelab_ai.core import config, gpu, render, secrets
 
 
@@ -18,7 +17,13 @@ def _sample_stack(tmp_path: Path) -> dict:
             "comfyui_env": {"TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL": "1"},
             "comfyui_args": ["--reserve-vram", "0.8"],
         },
-        "memory_limits": {"gpu_high": "22G", "gpu_max": "25G", "open_webui_max": "4G", "tts_max": "2G", "searxng_max": "512M"},
+        "memory_limits": {
+            "gpu_high": "22G",
+            "gpu_max": "25G",
+            "open_webui_max": "4G",
+            "tts_max": "2G",
+            "searxng_max": "512M",
+        },
         "containers": {
             "network": "local-ai",
             "open_webui_image": "ghcr.io/open-webui/open-webui:main",
@@ -35,7 +40,12 @@ def _sample_stack(tmp_path: Path) -> dict:
             "opencode_key_file": str(tmp_path / "opencode.key"),
         },
         "opencode": {"config_file": str(tmp_path / "opencode.json"), "default_model": "qwen4"},
-        "ops": {"obsidian_wiki_dir": str(tmp_path / "wiki"), "obsidian_kb_name": "Wiki", "backup_dir": str(tmp_path / "bak"), "backup_keep": 14},
+        "ops": {
+            "obsidian_wiki_dir": str(tmp_path / "wiki"),
+            "obsidian_kb_name": "Wiki",
+            "backup_dir": str(tmp_path / "bak"),
+            "backup_keep": 14,
+        },
     }
 
 
@@ -105,7 +115,13 @@ def test_render_llama_swap_and_merge_opencode_preserves_cloud(tmp_path: Path) ->
                 },
                 "args": ["-ngl", "99", "--spec-type", "draft-mtp"],
                 "variants": {
-                    "vision": {"id": "qwen4-vision", "name": "[homelab] Qwen 4 Vision", "vision": True, "context": 32768, "args": ["-ngl", "99"]},
+                    "vision": {
+                        "id": "qwen4-vision",
+                        "name": "[homelab] Qwen 4 Vision",
+                        "vision": True,
+                        "context": 32768,
+                        "args": ["-ngl", "99"],
+                    },
                 },
             }
         },
@@ -122,14 +138,18 @@ def test_render_llama_swap_and_merge_opencode_preserves_cloud(tmp_path: Path) ->
 
     # Existing opencode.json with cloud provider must preserve cloud intact
     target = tmp_path / "opencode.json"
-    target.write_text(json.dumps({
-        "$schema": "https://opencode.ai/config.json",
-        "model": "local/old-model",
-        "providers": {
-            "local": {"name": "local", "models": {"old-model": {}}},
-            "cloud": {"name": "cloud", "models": {"claude": {"name": "Claude"}}},
-        },
-    }))
+    target.write_text(
+        json.dumps(
+            {
+                "$schema": "https://opencode.ai/config.json",
+                "model": "local/old-model",
+                "providers": {
+                    "local": {"name": "local", "models": {"old-model": {}}},
+                    "cloud": {"name": "cloud", "models": {"claude": {"name": "Claude"}}},
+                },
+            }
+        )
+    )
     merged = render.merge_opencode_config(target, stack, models, only_installed=True)
     assert "cloud" in merged["providers"]
     assert "claude" in merged["providers"]["cloud"]["models"]
@@ -156,7 +176,12 @@ def test_write_secrets_preserves_symlink_and_mirrors_openai_key(tmp_path: Path) 
 def test_render_quadlets_and_systemd_units(tmp_path: Path) -> None:
     stack = _sample_stack(tmp_path)
     quadlets = render.render_quadlets(stack)
-    assert set(quadlets.keys()) == {"local-ai.network", "openedai-speech.container", "searxng.container", "open-webui.container"}
+    assert set(quadlets.keys()) == {
+        "local-ai.network",
+        "openedai-speech.container",
+        "searxng.container",
+        "open-webui.container",
+    }
     assert "AutoUpdate=registry" in quadlets["open-webui.container"]
     assert "Volume=open-webui_open-webui-data:/app/backend/data:Z" in quadlets["open-webui.container"]
 

@@ -2,8 +2,8 @@
 
 import shutil
 
-from rich.table import Table
 import typer
+from rich.table import Table
 
 from homelab_ai.core import config, paths, render, secrets
 from homelab_ai.core.shell import console, run
@@ -110,7 +110,9 @@ def cmd_doctor() -> None:
     media_ok = sum(1 for spec in models["media"].values() if render.is_media_installed(stack, spec))
     ok("Installed models", f"{llm_ok}/{len(models['llm'])} LLM, {media_ok}/{len(models['media'])} ComfyUI")
 
-    part_files = list(paths.llm_models_dir(stack).rglob("*.part")) + list(paths.comfyui_models_dir(stack).rglob("*.part"))
+    part_files = list(paths.llm_models_dir(stack).rglob("*.part")) + list(
+        paths.comfyui_models_dir(stack).rglob("*.part")
+    )
     if part_files:
         warn("Stale .part files", f"{len(part_files)} found (run `homelab-ai models prune`)")
     else:
