@@ -49,6 +49,9 @@ ignore = [
     "B008", # typer.Option / typer.Argument in function defaults
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["homelab_ai"]
+
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S106"]
 
