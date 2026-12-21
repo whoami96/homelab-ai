@@ -28,10 +28,10 @@ def sync_generated_configs(stack: dict[str, Any], models: dict[str, Any]) -> Non
     merged_user = render.merge_opencode_config(opencode_user_path, stack, models, only_installed=True)
 
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] write {llama_swap_path}")
-        console.print(f"[dim][dry-run][/dim] write {opencode_gen_path}")
-        console.print(f"[dim][dry-run][/dim] write {comfy_paths_file}")
-        console.print(f"[dim][dry-run][/dim] merge local models into {opencode_user_path}")
+        console.print(f"[dim]\\[dry-run][/dim] write {llama_swap_path}")
+        console.print(f"[dim]\\[dry-run][/dim] write {opencode_gen_path}")
+        console.print(f"[dim]\\[dry-run][/dim] write {comfy_paths_file}")
+        console.print(f"[dim]\\[dry-run][/dim] merge local models into {opencode_user_path}")
         return
 
     gen.mkdir(parents=True, exist_ok=True)
@@ -242,7 +242,7 @@ def cmd_new(
 
     models["llm"][model_id] = spec
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] add {model_id} to models.yaml")
+        console.print(f"[dim]\\[dry-run][/dim] add {model_id} to models.yaml")
     else:
         config.save_models(models)
         console.print(f"[green]✓[/green] Added [bold]{model_id}[/bold] to models.yaml")
@@ -275,7 +275,7 @@ def cmd_remove(
                 console.print("Aborted.")
                 return
             if is_dry_run():
-                console.print(f"[dim][dry-run][/dim] rm -rf {mdir}")
+                console.print(f"[dim]\\[dry-run][/dim] rm -rf {mdir}")
             else:
                 shutil.rmtree(mdir)
                 console.print(f"[green]✓[/green] Deleted {mdir} ({config.human_bytes(sz)} freed)")
@@ -322,7 +322,7 @@ def cmd_remove(
                 return
             for p in to_delete:
                 if is_dry_run():
-                    console.print(f"[dim][dry-run][/dim] rm {p}")
+                    console.print(f"[dim]\\[dry-run][/dim] rm {p}")
                 else:
                     p.unlink()
             if not is_dry_run():
@@ -385,7 +385,7 @@ def cmd_prune(
 
     for p in orphans:
         if is_dry_run():
-            console.print(f"[dim][dry-run][/dim] rm {p}")
+            console.print(f"[dim]\\[dry-run][/dim] rm {p}")
         else:
             p.unlink()
     if not is_dry_run():

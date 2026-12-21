@@ -46,7 +46,7 @@ def update_llama_swap() -> None:
 
     console.print(f"→ Updating llama-swap: [dim]{cur}[/dim] → [bold green]{latest}[/bold green]")
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] download & install {url} -> {bin_path}")
+        console.print(f"[dim]\\[dry-run][/dim] download & install {url} -> {bin_path}")
         return
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -101,7 +101,7 @@ def update_llamacpp() -> None:
 
     console.print(f"→ Updating llamacpp-rocm: [dim]{cur}[/dim] → [bold green]{latest}[/bold green]")
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] download & extract {url} -> {target_dir}")
+        console.print(f"[dim]\\[dry-run][/dim] download & extract {url} -> {target_dir}")
         return
 
     new_dir = target_dir.with_name(target_dir.name + ".new")

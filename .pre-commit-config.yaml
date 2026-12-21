@@ -1,16 +1,21 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^stacks/searxng/settings\.yml$
       - id: end-of-file-fixer
+        exclude: ^stacks/searxng/settings\.yml$
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.11.12
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--config=cli/pyproject.toml, --fix]
@@ -18,13 +23,18 @@ repos:
         args: [--config=cli/pyproject.toml]
 
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.37.1
+    rev: v1.38.0
     hooks:
       - id: yamllint
         args: [-s]
 
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.27.2
+    rev: v8.30.0
     hooks:
       - id: gitleaks
 
@@ -37,3 +47,11 @@ repos:
         types: [python]
         files: ^cli/
         pass_filenames: false
+
+      - id: pytest
+        name: pytest
+        entry: uv run --directory cli --extra dev pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

@@ -41,7 +41,7 @@ def download_file(url: str, dest: Path, token: str = "", gated_repo: str = "") -
         console.print(f"[green]✓[/green] Already exists: [bold]{dest.name}[/bold]")
         return True
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] download {url} -> {dest}")
+        console.print(f"[dim]\\[dry-run][/dim] download {url} -> {dest}")
         return True
 
     dest.parent.mkdir(parents=True, exist_ok=True)

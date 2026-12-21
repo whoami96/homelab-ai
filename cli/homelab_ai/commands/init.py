@@ -13,7 +13,7 @@ from homelab_ai.core.shell import console, is_dry_run, run, systemctl
 
 def _write_text(dest: Path, content: str) -> None:
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] write {dest}")
+        console.print(f"[dim]\\[dry-run][/dim] write {dest}")
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.is_symlink():
@@ -73,7 +73,7 @@ def cmd_init(
     legacy_old = sdir / "local-ai-containers.service"
     if legacy_old.is_symlink() or legacy_old.is_file():
         if is_dry_run():
-            console.print(f"[dim][dry-run][/dim] remove legacy {legacy_old}")
+            console.print(f"[dim]\\[dry-run][/dim] remove legacy {legacy_old}")
         else:
             legacy_old.unlink()
 

@@ -149,7 +149,7 @@ def cmd_obsidian_sync(
         raise typer.Exit(1)
 
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] sync {src} -> open-webui ({kb_name})")
+        console.print(f"[dim]\\[dry-run][/dim] sync {src} -> open-webui ({kb_name})")
         return
 
     with tempfile.NamedTemporaryFile(suffix=".tar", delete=False) as tf:
@@ -184,7 +184,7 @@ def cmd_backup(
         err_console.print("[red]ERROR: /mnt/Data does not exist (is the disk mounted?).[/red]")
         raise typer.Exit(1)
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] backup open-webui -> {dest_dir}")
+        console.print(f"[dim]\\[dry-run][/dim] backup open-webui -> {dest_dir}")
         return
 
     dest_dir.mkdir(parents=True, exist_ok=True)
@@ -249,7 +249,7 @@ def cmd_tts_clean(
         return
     for p in files:
         if is_dry_run():
-            console.print(f"[dim][dry-run][/dim] rm {p}")
+            console.print(f"[dim]\\[dry-run][/dim] rm {p}")
         else:
             os.unlink(p)
     if not is_dry_run():

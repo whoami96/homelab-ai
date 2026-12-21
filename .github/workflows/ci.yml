@@ -19,7 +19,40 @@ concurrency:
 
 jobs:
   python:
-    name: Python (ruff, mypy, pytest)
+    name: Python ${{ matrix.python-version }} (ruff, mypy, pytest, build)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Lint (ruff check)
+        run: uv run --extra dev ruff check .
+
+      - name: Format check (ruff format)
+        run: uv run --extra dev ruff format --check .
+
+      - name: Type check (mypy)
+        run: uv run --extra dev mypy homelab_ai tests
+
+      - name: Tests & coverage (pytest)
+        run: uv run --extra dev pytest -v --cov=homelab_ai --cov-report=term-missing
+
+      - name: Build package (uv build)
+        run: uv build --out-dir dist
+
+  audit:
+    name: Dependency audit (pip-audit)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,20 +65,11 @@ jobs:
           python-version: "3.12"
           enable-cache: true
 
-      - name: Lint (ruff check)
-        run: uv run --extra dev ruff check .
+      - name: Audit runtime dependencies
+        run: uv run --with pip-audit pip-audit --skip-editable
 
-      - name: Format check (ruff format)
-        run: uv run --extra dev ruff format --check .
-
-      - name: Type check (mypy)
-        run: uv run --extra dev mypy homelab_ai tests
-
-      - name: Tests (pytest)
-        run: uv run --extra dev pytest -v
-
-  yaml:
-    name: YAML lint
+  config-lint:
+    name: Config & workflow lint (yamllint, actionlint)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +78,9 @@ jobs:
 
       - name: Lint YAML files
         run: uvx yamllint -s .
+
+      - name: Lint GitHub Actions workflows
+        run: uvx --from actionlint-py actionlint
 
   secrets:
     name: Secret scan (gitleaks)

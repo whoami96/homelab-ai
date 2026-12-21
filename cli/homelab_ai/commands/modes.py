@@ -125,7 +125,7 @@ def cmd_unload() -> None:
     port = stack["ports"]["llama_swap"]
     key = secrets.read_api_key(stack)
     if is_dry_run():
-        console.print(f"[dim][dry-run][/dim] GET http://127.0.0.1:{port}/unload")
+        console.print(f"[dim]\\[dry-run][/dim] GET http://127.0.0.1:{port}/unload")
         return
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     try:
@@ -198,7 +198,7 @@ def cmd_default(
         link = wants_dir / target_unit(m)
         if link.is_symlink() or link.exists():
             if is_dry_run():
-                console.print(f"[dim][dry-run][/dim] unlink {link}")
+                console.print(f"[dim]\\[dry-run][/dim] unlink {link}")
             else:
                 link.unlink()
     if mode != "off":

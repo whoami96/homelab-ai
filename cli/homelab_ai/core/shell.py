@@ -33,7 +33,7 @@ def run(
     mutating: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     if mutating and _DRY_RUN:
-        console.print(f"[dim][dry-run][/dim] {shlex.join(cmd)}")
+        console.print(f"[dim]\\[dry-run][/dim] {shlex.join(cmd)}")
         return subprocess.CompletedProcess(list(cmd), 0, "", "")
     return subprocess.run(
         list(cmd),

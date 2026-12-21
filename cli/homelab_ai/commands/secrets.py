@@ -72,7 +72,7 @@ def cmd_pull() -> None:
 
     if is_dry_run():
         console.print(
-            f"[dim][dry-run][/dim] write secrets to {paths.env_file(stack)} and {paths.opencode_key_file(stack)}"
+            f"[dim]\\[dry-run][/dim] write secrets to {paths.env_file(stack)} and {paths.opencode_key_file(stack)}"
         )
         return
     secrets.write_secrets(stack, llama_key, searx_secret)
